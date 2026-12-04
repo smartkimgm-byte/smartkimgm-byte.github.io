@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 용량 줄이기 · 크기·포맷 변환기 (서버 전송 없음) - 생활 계산소</title>
+<meta name="description" content="사진을 올리면 브라우저 안에서 크기를 줄이고 JPG·PNG·WebP로 변환해 용량을 비교합니다. 서버로 보내지 않아 개인 사진도 안전하고, 워터마크나 변환 횟수 제한이 없습니다.">
+<meta name="keywords" content="이미지 용량 줄이기, 사진 크기 줄이기, WebP 변환, JPG 변환, PNG 압축, 이미지 리사이즈, 사진 리사이즈">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/tools/image-resize.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="이미지 용량 줄이기 · 크기·포맷 변환기">
+<meta property="og:description" content="서버 전송 없이 브라우저에서 사진 크기와 포맷을 바꾸고 용량을 비교합니다.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/tools/image-resize.html">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='56%25' font-family='sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='middle'%3E%C2%B7%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/#board">정보판</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span>이미지 변환기
+    </nav>
+
+    <section class="tool-head">
+      <h1>이미지 용량 줄이기 · 크기·포맷 변환기</h1>
+      <p class="lead">
+        사진을 올리고 크기와 포맷을 고르면 브라우저 안에서 바로 변환합니다.
+        파일은 어디로도 전송되지 않고, 변환한 이미지에는 촬영 위치 같은 메타데이터가 남지 않습니다.
+      </p>
+      <p class="meta-line">JPG · PNG · WebP 지원 · 서버 전송 없음 · 설치 없음 · 변환 횟수 제한 없음</p>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="panel">
+        <label class="dropzone" for="file-input">
+          <strong>이미지를 고르거나 여기로 끌어다 놓으세요</strong>
+          <span class="small" style="display:block;margin-top:6px">JPG, PNG, WebP, GIF(첫 장면) · 한 장씩 변환합니다</span>
+          <input type="file" id="file-input" accept="image/*">
+          <span class="file-name" id="file-name">아직 고른 이미지가 없습니다</span>
+        </label>
+
+        <div id="editor" class="hidden">
+          <h3 style="margin-top:24px">변환 설정</h3>
+
+          <div class="field-row">
+            <div class="field">
+              <span class="label">크기 줄이기</span>
+              <div class="chip-row" style="margin-top:0">
+                <button type="button" class="chip" data-scale="100">원본 크기</button>
+                <button type="button" class="chip" data-scale="75">75%</button>
+                <button type="button" class="chip" data-scale="50">50%</button>
+                <button type="button" class="chip" data-scale="25">25%</button>
+              </div>
+              <span class="hint">가로·세로를 같은 비율로 줄입니다. 블로그 본문은 가로 1,200px 정도면 충분합니다.</span>
+            </div>
+
+            <label class="field" for="format">
+              <span class="label">저장 포맷</span>
+              <select id="format">
+                <option value="original" selected>원본 포맷 유지</option>
+                <option value="image/webp">WebP (용량이 가장 작음)</option>
+                <option value="image/jpeg">JPG (사진에 적합)</option>
+                <option value="image/png">PNG (투명 배경·글자 선명)</option>
+              </select>
+              <span class="hint">WebP는 최신 브라우저와 대부분의 블로그 플랫폼에서 지원됩니다.</span>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field" for="width">
+              <span class="label">가로 (px)</span>
+              <input type="number" id="width" inputmode="numeric" min="16" max="12000" step="1">
+              <span class="hint" id="ratio-hint">세로는 비율에 맞춰 자동으로 정해집니다.</span>
+            </label>
+
+            <label class="field" for="height">
+              <span class="label">세로 (px)</span>
+              <input type="number" id="height" inputmode="numeric" min="16" max="12000" step="1">
+              <span class="hint">직접 고치면 비율 고정이 풀립니다.</span>
+            </label>
+          </div>
+
+          <div class="field" id="quality-field">
+            <span class="label">화질 (JPG·WebP)</span>
+            <div class="range-row">
+              <input type="range" id="quality" min="30" max="100" step="1" value="82">
+              <output id="quality-out">82</output>
+            </div>
+            <span class="hint">낮출수록 용량이 줄지만 글자와 경계가 뭉개집니다. 사진은 75~85, 글자가 많은 이미지는 90 이상을 권합니다.</span>
+          </div>
+
+          <label class="field" for="bg" id="bg-field">
+            <span class="label">투명 배경 채울 색 (PNG → JPG)</span>
+            <input type="color" id="bg" value="#ffffff" style="width:88px;height:44px;padding:4px;border:1px solid var(--line-strong);border-radius:10px;background:#fff">
+            <span class="hint">JPG는 투명을 지원하지 않아, 투명한 부분이 이 색으로 채워집니다.</span>
+          </label>
+
+          <div class="btn-row">
+            <button class="btn" type="button" id="convert-btn">변환하기</button>
+            <a class="btn ghost" id="download" href="#" download style="display:none">다운로드</a>
+            <button class="btn ghost" type="button" id="reset-btn">다른 이미지</button>
+          </div>
+
+          <div class="result" id="result" aria-live="polite">
+            <p class="total-label">변환 후 용량</p>
+            <p class="total"><span id="out-size">-</span><small id="out-size-unit"></small></p>
+            <p class="sub" id="out-summary"></p>
+            <dl class="kv">
+              <div><dt>원본 용량</dt><dd id="out-before">-</dd></div>
+              <div><dt>줄어든 양</dt><dd id="out-saved">-</dd></div>
+              <div><dt>원본 크기</dt><dd id="out-dim-before">-</dd></div>
+              <div><dt>변환 후 크기</dt><dd id="out-dim-after">-</dd></div>
+              <div><dt>포맷</dt><dd id="out-format">-</dd></div>
+              <div><dt>화질</dt><dd id="out-quality">-</dd></div>
+            </dl>
+          </div>
+
+          <div class="preview-grid" id="preview">
+            <figure>
+              <figcaption>원본</figcaption>
+              <img id="img-before" alt="변환 전 이미지 미리보기">
+            </figure>
+            <figure>
+              <figcaption>변환 후</figcaption>
+              <img id="img-after" alt="변환 후 이미지 미리보기">
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <p class="data-note ok" id="privacy-note" style="margin-top:16px">
+        이 페이지는 이미지를 서버로 보내지 않습니다. 변환은 브라우저의 Canvas 기능으로만 처리되며,
+        새로 만든 이미지에는 촬영 일시·위치·카메라 정보 같은 메타데이터가 들어가지 않습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>어떤 설정을 골라야 하나요</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>용도별 권장 설정</caption>
+          <thead>
+            <tr><th scope="col">용도</th><th scope="col">가로 크기</th><th scope="col">포맷</th><th scope="col" class="num">화질</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>블로그 본문 사진</td><td>1,200px</td><td>WebP</td><td class="num">80~85</td></tr>
+            <tr><td>썸네일·카드 이미지</td><td>800px</td><td>WebP 또는 JPG</td><td class="num">80</td></tr>
+            <tr><td>상품 상세 이미지(글자 포함)</td><td>1,000px</td><td>PNG 또는 JPG</td><td class="num">90 이상</td></tr>
+            <tr><td>메신저·이메일 첨부</td><td>1,600px</td><td>JPG</td><td class="num">75</td></tr>
+            <tr><td>증명사진·서류 제출</td><td>제출처 규격 확인</td><td>JPG</td><td class="num">90</td></tr>
+            <tr><td>투명 배경 로고</td><td>원본 유지</td><td>PNG 또는 WebP</td><td class="num">-</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>포맷별 차이</h3>
+      <ul>
+        <li><strong>JPG</strong>는 사진처럼 색이 부드럽게 이어지는 이미지에 강합니다. 대신 저장할 때마다 화질이 조금씩 떨어지고, 투명 배경과 날카로운 글자에는 약합니다.</li>
+        <li><strong>PNG</strong>는 글자·도형·투명 배경에 강하지만 사진을 넣으면 용량이 크게 늘어납니다. 같은 사진이라면 JPG나 WebP의 몇 배가 되기도 합니다.</li>
+        <li><strong>WebP</strong>는 같은 화질에서 JPG보다 작고 투명도 지원합니다. 블로그·쇼핑몰 업로드에서 막히는 경우가 드물지만, 아주 오래된 프로그램에서는 열리지 않을 수 있습니다.</li>
+      </ul>
+      <div class="callout">
+        <strong>용량을 줄이는 가장 큰 요인은 크기입니다.</strong>
+        가로 4,000px 사진을 1,200px로 줄이면 화질을 100으로 둬도 용량이 크게 줄어듭니다.
+        화질을 30까지 낮추는 것보다 크기를 먼저 줄이는 편이 눈에 덜 띄게 가벼워집니다.
+      </div>
+    </section>
+
+    <section>
+      <h2>이 도구의 한계</h2>
+      <ul>
+        <li><strong>움직이는 GIF는 첫 장면만</strong> 변환됩니다. 애니메이션을 유지하려면 별도 도구가 필요합니다.</li>
+        <li><strong>원본을 덮어쓰지 않습니다.</strong> 변환 결과는 새 파일로 내려받고, 원본은 그대로 남습니다.</li>
+        <li><strong>아주 큰 이미지</strong>(한 변 1만 픽셀 이상)는 브라우저 메모리 한계로 변환이 실패할 수 있습니다. 이때는 크기를 먼저 50%로 줄여 보세요.</li>
+        <li><strong>색 프로필</strong>은 변환 과정에서 sRGB 기준으로 단순화됩니다. 인쇄용 원본은 이 도구 대신 편집 프로그램을 쓰는 편이 좋습니다.</li>
+        <li><strong>HEIC(아이폰 기본)</strong>는 브라우저가 직접 열지 못하는 경우가 있습니다. 아이폰 설정에서 &lsquo;높은 호환성&rsquo;으로 촬영하거나 JPG로 내보낸 뒤 사용하세요.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>사진이 정말 서버로 안 가나요?</summary>
+          <div class="answer"><p>네. 이 페이지는 이미지 파일을 읽어 브라우저 안에서만 처리합니다. 파일을 전송하는 코드가 없고, 새로고침하면 올린 이미지도 사라집니다. 다만 광고나 통계 스크립트가 붙는 경우 페이지 방문 기록은 수집될 수 있으므로, 개인정보처리방침에 그 내용을 적어 두었습니다.</p></div>
+        </details>
+        <details>
+          <summary>용량이 오히려 늘어났어요.</summary>
+          <div class="answer"><p>작은 JPG를 PNG로 바꾸면 용량이 몇 배로 늘 수 있습니다. 반대로 이미 압축이 잘 된 WebP를 JPG로 바꿔도 늘어납니다. 이때는 포맷을 원본 유지로 두고 크기나 화질만 조절하세요. 화질 100은 압축을 거의 하지 않아 원본보다 커지는 경우도 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>화질은 몇으로 두는 게 좋나요?</summary>
+          <div class="answer"><p>사진은 80 안팎이면 눈으로 차이를 느끼기 어렵습니다. 글자나 제품 로고처럼 경계가 중요한 이미지는 90 이상으로 두세요. 75 아래로 내려가면 하늘처럼 부드러운 부분에 계단 모양 얼룩이 생기기 시작합니다.</p></div>
+        </details>
+        <details>
+          <summary>여러 장을 한 번에 바꿀 수 있나요?</summary>
+          <div class="answer"><p>지금은 한 장씩 변환합니다. 같은 설정으로 여러 장을 바꾸려면 변환 후 &lsquo;다른 이미지&rsquo;를 누르면 설정이 그대로 유지됩니다. 설정을 유지한 채 파일만 바꿔 가며 반복하면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>증명사진 규격에도 쓸 수 있나요?</summary>
+          <div class="answer"><p>크기와 포맷은 맞출 수 있지만, 얼굴 위치나 배경 같은 규격은 맞춰 주지 않습니다. 제출처가 요구하는 픽셀 크기와 파일 용량(예: 3×4cm, 100KB 이하)을 확인해 크기와 화질을 조절하세요. 용량 상한이 빡빡하면 화질을 70 안팎으로 낮추고 결과를 비교해 보세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>자료 기준</h2>
+      <ul>
+        <li>변환 방식: HTML Canvas 2D API의 drawImage와 toBlob(브라우저 내장 기능). 별도 라이브러리를 쓰지 않습니다.</li>
+        <li>지원 포맷: 브라우저가 인코딩할 수 있는 image/jpeg, image/png, image/webp.</li>
+        <li>메타데이터: Canvas로 다시 그린 이미지에는 원본 EXIF(촬영 위치·기기 정보)가 포함되지 않습니다.</li>
+      </ul>
+      <p class="small">마지막 확인: 2026년 12월 5일</p>
+
+      <h3>다른 도구</h3>
+      <div class="related">
+        <a href="/tools/vat-margin.html">부가세·마진 계산기</a>
+        <a href="/tools/salary-calc.html">월급 실수령액</a>
+        <a href="/tools/electricity-bill.html">주택용 전기요금</a>
+        <a href="/tools/pyeong-calc.html">평수 변환</a>
+        <a href="/">전체 도구 보기</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <p><strong>생활 계산소</strong> · 운영자 김경민</p>
+      <p>문의: <a href="mailto:smartkimgm@gmail.com">smartkimgm@gmail.com</a></p>
+      <p class="small">이미지는 사용자의 브라우저에서만 처리되며 서버에 저장되지 않습니다.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="/">홈</a>
+      <a href="/data/schedule-board.html">생활 일정판</a>
+      <a href="/data/yangsan-courses.html">양산 강좌</a>
+      <a href="/tools/salary-calc.html">실수령액</a>
+      <a href="/tools/vat-margin.html">부가세·마진</a>
+      <a href="/tools/image-resize.html">이미지 변환</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var el = {
+    input: document.getElementById("file-input"),
+    fileName: document.getElementById("file-name"),
+    editor: document.getElementById("editor"),
+    width: document.getElementById("width"),
+    height: document.getElementById("height"),
+    ratioHint: document.getElementById("ratio-hint"),
+    format: document.getElementById("format"),
+    quality: document.getElementById("quality"),
+    qualityOut: document.getElementById("quality-out"),
+    bg: document.getElementById("bg"),
+    convert: document.getElementById("convert-btn"),
+    download: document.getElementById("download"),
+    reset: document.getElementById("reset-btn"),
+    size: document.getElementById("out-size"),
+    sizeUnit: document.getElementById("out-size-unit"),
+    summary: document.getElementById("out-summary"),
+    before: document.getElementById("out-before"),
+    saved: document.getElementById("out-saved"),
+    dimBefore: document.getElementById("out-dim-before"),
+    dimAfter: document.getElementById("out-dim-after"),
+    formatOut: document.getElementById("out-format"),
+    qualityOut2: document.getElementById("out-quality"),
+    imgBefore: document.getElementById("img-before"),
+    imgAfter: document.getElementById("img-after"),
+    bgField: document.getElementById("bg-field"),
+    qualityField: document.getElementById("quality-field")
+  };
+
+  var state = {
+    file: null,
+    urlBefore: null,
+    urlAfter: null,
+    img: null,
+    natW: 0,
+    natH: 0,
+    ratio: 1,
+    name: "image"
+  };
+
+  var convertSeq = 0;
+
+  function kb(bytes) {
+    if (bytes >= 1024 * 1024) return (bytes / 1024 / 1024).toFixed(2) + " MB";
+    return Math.max(1, Math.round(bytes / 1024)) + " KB";
+  }
+
+  function fmtName(type) {
+    if (type === "image/webp") return "WebP";
+    if (type === "image/jpeg") return "JPG";
+    if (type === "image/png") return "PNG";
+    return type.replace("image/", "").toUpperCase();
+  }
+
+  function extOf(type) {
+    if (type === "image/webp") return "webp";
+    if (type === "image/jpeg") return "jpg";
+    if (type === "image/png") return "png";
+    return "img";
+  }
+
+  function targetFormat() {
+    if (el.format.value !== "original") return el.format.value;
+    if (state.file && /image\/(jpeg|png|webp)/.test(state.file.type)) return state.file.type;
+    return "image/jpeg";
+  }
+
+  function syncPanels() {
+    var f = targetFormat();
+    el.qualityField.style.opacity = (f === "image/png") ? ".45" : "1";
+    el.bgField.style.opacity = (f === "image/jpeg") ? "1" : ".45";
+  }
+
+  function loadFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) {
+      alert("이미지 파일만 변환할 수 있습니다.");
+      return;
+    }
+    if (state.urlBefore) URL.revokeObjectURL(state.urlBefore);
+    if (state.urlAfter) URL.revokeObjectURL(state.urlAfter);
+    state.urlAfter = null;
+    state.file = file;
+    state.name = (file.name || "image").replace(/\.[^.]+$/, "");
+    state.urlBefore = URL.createObjectURL(file);
+    el.imgBefore.src = state.urlBefore;
+    el.fileName.textContent = file.name + " · " + kb(file.size) + " · 다른 사진을 고르려면 위 영역을 다시 누르세요";
+
+    var probe = new Image();
+    probe.onload = function () {
+      state.img = probe;
+      state.natW = probe.naturalWidth;
+      state.natH = probe.naturalHeight;
+      state.ratio = state.natH / state.natW;
+      el.width.value = state.natW;
+      el.height.value = state.natH;
+      el.dimBefore.textContent = state.natW + " × " + state.natH + "px";
+      el.before.textContent = kb(file.size);
+      el.editor.classList.remove("hidden");
+      el.download.style.display = "none";
+      el.ratioHint.textContent = "원본 " + state.natW + " × " + state.natH + "px · 세로는 비율에 맞춰 자동";
+      el.imgAfter.removeAttribute("src");
+      el.size.textContent = "-";
+      el.sizeUnit.textContent = "";
+      el.summary.textContent = "설정을 고르고 변환하기를 누르세요.";
+      el.saved.textContent = "-";
+      el.dimAfter.textContent = "-";
+      el.formatOut.textContent = "-";
+      el.qualityOut2.textContent = "-";
+      syncPanels();
+      convert();
+    };
+    probe.onerror = function () {
+      alert("이 이미지는 브라우저가 열지 못했습니다. HEIC 파일이면 JPG로 변환한 뒤 다시 시도하세요.");
+    };
+    probe.src = state.urlBefore;
+  }
+
+  function convert() {
+    if (!state.img) return;
+    var w = parseInt(el.width.value, 10);
+    var h = parseInt(el.height.value, 10);
+    if (!w || w < 1) w = state.natW;
+    if (!h || h < 1) h = state.natH;
+    var type = targetFormat();
+    var quality = parseInt(el.quality.value, 10) / 100;
+    var mySeq = ++convertSeq;
+    if (state.file) el.summary.textContent = "변환 중...";
+
+    var canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    if (type === "image/jpeg") {
+      ctx.fillStyle = el.bg.value || "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+    }
+    try {
+      ctx.drawImage(state.img, 0, 0, w, h);
+    } catch (err) {
+      el.summary.textContent = "이미지를 그리지 못했습니다. 크기를 줄여 다시 시도하세요.";
+      return;
+    }
+
+    var done = function (blob) {
+      if (mySeq !== convertSeq) return;
+      if (!blob) {
+        el.summary.textContent = "이 브라우저는 " + fmtName(type) + " 저장을 지원하지 않습니다. 다른 포맷을 골라 주세요.";
+        return;
+      }
+      if (state.urlAfter) URL.revokeObjectURL(state.urlAfter);
+      state.urlAfter = URL.createObjectURL(blob);
+      el.imgAfter.src = state.urlAfter;
+
+      var diff = state.file.size - blob.size;
+      var pct = state.file.size > 0 ? (diff / state.file.size * 100) : 0;
+
+      el.size.textContent = (blob.size >= 1024 * 1024)
+        ? (blob.size / 1024 / 1024).toFixed(2)
+        : Math.round(blob.size / 1024);
+      el.sizeUnit.textContent = blob.size >= 1024 * 1024 ? " MB" : " KB";
+      el.saved.textContent = diff >= 0
+        ? kb(diff) + " (" + pct.toFixed(1) + "% 감소)"
+        : kb(-diff) + " 증가";
+      el.dimAfter.textContent = w + " × " + h + "px";
+      el.formatOut.textContent = fmtName(type);
+      el.qualityOut2.textContent = (type === "image/png") ? "무손실" : (quality * 100).toFixed(0);
+      el.summary.textContent = state.natW + "×" + state.natH + "px " + fmtName(state.file.type || "image/jpeg")
+        + " " + kb(state.file.size) + " → " + w + "×" + h + "px " + fmtName(type) + " " + kb(blob.size)
+        + (diff >= 0 ? " (약 " + pct.toFixed(0) + "% 줄었습니다)" : " (원본보다 커졌습니다)");
+
+      el.download.href = state.urlAfter;
+      el.download.setAttribute("download", state.name + "-" + w + "x" + h + "." + extOf(type));
+      el.download.style.display = "";
+      el.download.textContent = "다운로드 (" + fmtName(type) + " " + kb(blob.size) + ")";
+    };
+
+    if (canvas.toBlob) {
+      canvas.toBlob(done, type, quality);
+    } else {
+      el.summary.textContent = "이 브라우저는 변환 기능을 지원하지 않습니다.";
+    }
+  }
+
+  el.input.addEventListener("change", function () {
+    loadFile(el.input.files && el.input.files[0]);
+  });
+
+  ["dragenter", "dragover"].forEach(function (evt) {
+    el.input.parentElement.addEventListener(evt, function (e) {
+      e.preventDefault();
+      el.input.parentElement.style.borderColor = "#1d4ed8";
+    });
+  });
+  ["dragleave", "drop"].forEach(function (evt) {
+    el.input.parentElement.addEventListener(evt, function (e) {
+      e.preventDefault();
+      el.input.parentElement.style.borderColor = "";
+    });
+  });
+  el.input.parentElement.addEventListener("drop", function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      loadFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  el.width.addEventListener("input", function () {
+    var w = parseInt(el.width.value, 10);
+    if (w > 0) {
+      el.height.value = Math.max(1, Math.round(w * state.ratio));
+      el.ratioHint.textContent = "가로를 기준으로 세로를 자동 계산했습니다.";
+    }
+  });
+
+  el.format.addEventListener("change", function () {
+    syncPanels();
+    convert();
+  });
+  el.quality.addEventListener("input", function () {
+    el.qualityOut.textContent = el.quality.value;
+    convert();
+  });
+  el.bg.addEventListener("input", convert);
+  el.convert.addEventListener("click", convert);
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-scale]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var scale = parseInt(btn.getAttribute("data-scale"), 10) / 100;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-scale]"), function (b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      if (!state.img) return;
+      el.width.value = Math.max(16, Math.round(state.natW * scale));
+      el.height.value = Math.max(16, Math.round(state.natH * scale));
+      el.ratioHint.textContent = "원본의 " + (scale * 100) + "% 크기입니다.";
+      convert();
+    });
+  });
+
+  el.reset.addEventListener("click", function () {
+    el.input.value = "";
+    el.editor.classList.add("hidden");
+    if (state.urlBefore) URL.revokeObjectURL(state.urlBefore);
+    if (state.urlAfter) URL.revokeObjectURL(state.urlAfter);
+    state = { file: null, urlBefore: null, urlAfter: null, img: null, natW: 0, natH: 0, ratio: 1, name: "image" };
+    el.fileName.textContent = "아직 고른 이미지가 없습니다";
+    el.download.style.display = "none";
+  });
+
+  syncPanels();
+})();
+</script>
+</body>
+</html>

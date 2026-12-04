@@ -1,0 +1,14 @@
+{
+  "ran_at": "2026-12-05 01:51",
+  "yangsan_source": "live",
+  "yangsan_fetched_at": "2026-12-05 01:51",
+  "yangsan_items_total": 60,
+  "yangsan_items_active": 27,
+  "yangsan_pages": 6,
+  "schedule_events": 17,
+  "changed": [
+    "yangsan-courses.html",
+    "schedule-board.html"
+  ],
+  "errors": []
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사이트 소개 - 생활 계산소</title>
-<meta name="description" content="생활 계산소는 전기요금, 평수, 볼트 규격처럼 매일 쓰지만 헷갈리는 계산을 공식 자료 기준으로 제공하는 무료 도구 사이트입니다. 운영자 김경민, 문의 smartkimgm@gmail.com.">
+<meta name="description" content="생활 계산소는 실수령액·부가세·마진 계산과 이미지 변환 도구, 매일 갱신되는 양산시 강좌·세무 일정 정보판을 제공하는 무료 사이트입니다. 운영자 김경민, 문의 smartkimgm@gmail.com.">
 <link rel="canonical" href="https://smartkimgm-byte.github.io/about.html">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
@@ -17,6 +17,7 @@
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="/#tools">계산기</a>
+      <a href="/#board">정보판</a>
       <a href="/about.html" class="active">사이트 소개</a>
       <a href="/privacy.html">개인정보</a>
     </nav>
@@ -31,7 +32,7 @@
 
     <section class="tool-head">
       <h1>사이트 소개</h1>
-      <p class="lead">생활 계산소는 숫자 하나로 확인할 수 있는 일을 빠르게 끝내기 위해 만든 무료 계산 도구 모음입니다.</p>
+      <p class="lead">생활 계산소는 숫자 하나로 확인할 수 있는 일과, 매일 다시 봐야 하는 정보를 한곳에 모은 무료 사이트입니다.</p>
     </section>
 
     <section style="padding-top:20px">
@@ -47,17 +48,36 @@
       </p>
 
       <h2>지금 있는 도구</h2>
+      <h3>계산기와 유틸리티</h3>
       <ul>
-        <li><a href="/tools/electricity-bill.html">주택용 전기요금 계산기</a> - 누진 3단계 요금과 기본요금, 기후환경요금, 연료비조정요금, 부가세, 전력산업기반기금까지 계산</li>
-        <li><a href="/tools/pyeong-calc.html">평수 · 제곱미터 변환기</a> - 평과 ㎡ 양방향 변환, 가로·세로 길이로 면적 계산</li>
-        <li><a href="/tools/bolt-drill.html">볼트 · 드릴 규격표</a> - M3~M24 미터나사의 피치, 기초홀, 관통홀, 스패너 치수</li>
+        <li><a href="/tools/salary-calc.html">월급 실수령액 계산기</a> - 2026년 4대보험 요율과 근로소득세·지방소득세를 반영한 월·연간 실수령액</li>
+        <li><a href="/tools/vat-margin.html">부가세·마진 계산기</a> - 공급가액 역산, 스마트스토어·쿠팡 수수료를 반영한 순이익과 손익분기 판매가</li>
+        <li><a href="/tools/image-resize.html">이미지 용량 줄이기·포맷 변환</a> - 서버 전송 없이 JPG·PNG·WebP 변환, 크기 조절, 전후 용량 비교</li>
+        <li><a href="/tools/electricity-bill.html">주택용 전기요금 계산기</a> - 누진 3단계 요금과 기본요금, 기후환경요금, 연료비조정요금, 부가세, 전력산업기반기금</li>
+        <li><a href="/tools/pyeong-calc.html">평수·제곱미터 변환기</a> - 평과 ㎡ 양방향 변환, 가로·세로 길이로 면적 계산</li>
+        <li><a href="/tools/bolt-drill.html">볼트·드릴 규격표</a> - M3~M24 미터나사의 피치, 기초홀, 관통홀, 스패너 치수</li>
       </ul>
+
+      <h3>매일 자동으로 갱신되는 정보판</h3>
+      <ul>
+        <li><a href="/data/schedule-board.html">생활·세무·자격증 일정판</a> - 부가세·종합소득세 신고, 연말정산 간소화, 근로장려금, 자동차세, 최저임금, CAT 시험일을 D-day로 표시</li>
+        <li><a href="/data/yangsan-courses.html">양산시 교육·강좌 접수 현황</a> - 접수 중·접수 예정 강좌의 상태, 기간, 정원, 수강료</li>
+      </ul>
+      <p class="small">정보판은 매일 오전 6시에 자동으로 다시 받아 오고, 외부 사이트에도 오류 없이 반영되었는지 매주 점검합니다.</p>
+
+      <p>
+        거기에 더해, 날짜가 지나면 쓸모 없어지는 정보를 매일 새로 만드는 일도 같이 합니다.
+        양산시 강좌 접수 현황은 통합예약포털의 공개 목록을 매일 다시 읽고, 세무·생활 일정은
+        남은 날짜를 매일 다시 계산합니다. 사람이 손대지 않아도 페이지가 최신 상태로 유지되도록
+        자동 갱신 절차를 붙여 두었습니다.
+      </p>
 
       <h2>숫자를 어떻게 확인하나요</h2>
       <p>
-        각 도구 페이지 아래에 계산에 쓴 자료와 기준일을 적어 두었습니다. 요금표처럼 개정되는 값은
-        &ldquo;언제 적용된 단가인지&rdquo;를 함께 표시합니다. 예를 들어 전기요금 계산기는 한국전력공사의
-        주택용 전력 요금표와 분기별 연료비조정단가를 쓰고, 2026년 4분기 기준으로 최신 값을 확인해 두었습니다.
+        각 도구 페이지 아래에 계산에 쓴 자료와 기준일을 적어 두었습니다. 요금표나 요율처럼 개정되는 값은
+        &ldquo;언제 적용된 값인지&rdquo;를 함께 표시합니다. 예를 들어 실수령액 계산기는 2026년 국민연금
+        9.5%(근로자 4.75%), 건강보험 7.19%를 쓰고, 기준소득월액 상한 659만원의 적용 기간까지 적어 두었습니다.
+        전기요금 계산기는 한국전력공사의 주택용 전력 요금표와 분기별 연료비조정단가를 씁니다.
       </p>
       <p>
         계산기를 만들 때 지키는 원칙은 세 가지입니다.
@@ -89,10 +109,11 @@
       <h2>알아 두실 점</h2>
       <p>
         이 사이트의 계산 결과는 참고용입니다. 전기요금은 검침일과 할인, 계약 종별에 따라 달라지고,
-        면적과 규격도 계약서와 제품에 적힌 값이 우선합니다. 금액이 걸린 결정이나 계약 전에는
-        공급 기관, 관리사무소, 제조사 자료를 함께 확인하시기 바랍니다.
+        급여 공제액은 회사가 적용하는 간이세액표와 비과세 구성에 따라 달라집니다. 판매 마진도 실제 정산서의
+        수수료율이 우선합니다. 금액이 걸린 결정이나 계약 전에는 공급 기관, 관리사무소, 판매자센터, 제조사
+        자료를 함께 확인하시기 바랍니다.
       </p>
-      <p class="small">시행일: 2026년 12월 4일</p>
+      <p class="small">시행일: 2026년 12월 5일</p>
     </section>
   </div>
 </main>
@@ -106,9 +127,11 @@
     </div>
     <nav class="footer-links" aria-label="바닥글 메뉴">
       <a href="/">홈</a>
-      <a href="/tools/electricity-bill.html">전기요금</a>
-      <a href="/tools/pyeong-calc.html">평수 변환</a>
-      <a href="/tools/bolt-drill.html">볼트 규격</a>
+      <a href="/data/schedule-board.html">생활 일정판</a>
+      <a href="/data/yangsan-courses.html">양산 강좌</a>
+      <a href="/tools/salary-calc.html">실수령액</a>
+      <a href="/tools/vat-margin.html">부가세·마진</a>
+      <a href="/tools/image-resize.html">이미지 변환</a>
       <a href="/about.html">사이트 소개</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </nav>

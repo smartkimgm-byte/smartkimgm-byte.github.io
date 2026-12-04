@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가세·마진 계산기 (스마트스토어·쿠팡 순이익) - 생활 계산소</title>
+<meta name="description" content="부가세 포함 금액에서 공급가액과 부가세를 역산하고, 판매가·원가·플랫폼 수수료·배송비를 넣어 스마트스토어와 쿠팡 판매의 실제 순이익과 손익분기 판매가를 계산합니다.">
+<meta name="keywords" content="부가세 계산기, 부가세 역산, 공급가액 계산, 스마트스토어 마진, 쿠팡 마진 계산, 순이익 계산, 손익분기 판매가">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/tools/vat-margin.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="부가세·마진 계산기 (스마트스토어·쿠팡 순이익)">
+<meta property="og:description" content="공급가액·부가세 역산과 플랫폼 수수료를 반영한 순이익, 손익분기 판매가를 한 화면에서 계산합니다.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/tools/vat-margin.html">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='56%25' font-family='sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='middle'%3E%C2%B7%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/#board">정보판</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span>부가세·마진 계산기
+    </nav>
+
+    <section class="tool-head">
+      <h1>부가세·마진 계산기</h1>
+      <p class="lead">
+        부가세 포함 가격에서 공급가액과 부가세를 역산하고, 판매가에서 원가·플랫폼 수수료·배송비를 빼
+        실제로 남는 돈을 계산합니다. 손익분기 판매가와 목표 마진을 위한 가격도 함께 보여 줍니다.
+      </p>
+      <p class="meta-line">부가세율 10% · 일반과세자(매입세액 공제) 기준 · 플랫폼 요율은 2026년 안내 자료 확인값</p>
+    </section>
+
+    <section style="padding-top:24px">
+      <h2 class="compact">1. 부가세 역산</h2>
+      <p class="section-desc">세금계산서나 견적서를 볼 때 &ldquo;공급가액 얼마에 부가세 얼마&rdquo;인지 확인하는 계산입니다.</p>
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="vat-input">
+            <span class="label">금액</span>
+            <span class="input-unit">
+              <input type="number" id="vat-input" inputmode="numeric" min="0" step="1000" value="1100000">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">부가세가 포함된 금액을 넣으면 공급가액과 부가세로 나눠 줍니다.</span>
+          </label>
+
+          <label class="field" for="vat-mode">
+            <span class="label">이 금액은</span>
+            <select id="vat-mode">
+              <option value="included" selected>부가세 포함 금액 (소비자가)</option>
+              <option value="supply">공급가액 (부가세 별도)</option>
+            </select>
+            <span class="hint">공급가액으로 넣으면 여기에 부가세 10%를 더한 금액을 보여 줍니다.</span>
+          </label>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="total-label" id="vat-label">공급가액</p>
+          <p class="total"><span id="out-supply">0</span><small>원</small></p>
+          <p class="sub" id="out-vat-sub"></p>
+          <dl class="kv">
+            <div><dt>부가세 (10%)</dt><dd id="out-vat">-</dd></div>
+            <div><dt>부가세 포함 합계</dt><dd id="out-total">-</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h3>자주 쓰는 금액</h3>
+      <div class="table-wrap">
+        <table id="vat-table">
+          <caption>부가세 포함 가격 → 공급가액·부가세</caption>
+          <thead>
+            <tr><th scope="col">부가세 포함</th><th scope="col" class="num">공급가액</th><th scope="col" class="num">부가세</th><th scope="col">세금계산서 작성 예</th></tr>
+          </thead>
+          <tbody id="vat-table-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">공급가액은 부가세 포함 금액을 1.1로 나눈 값이고, 원 단위 미만은 버렸습니다. 세금계산서는 공급가액과 부가세를 따로 적으므로, 공급가액을 기준으로 10%를 다시 계산해 합계가 맞는지 확인하세요.</p>
+
+      <h2>2. 판매 마진 계산</h2>
+      <p class="section-desc">판매가에서 무엇이 빠지는지 한 번에 보고, 남는 돈과 손익분기 가격을 확인하세요.</p>
+      <div class="panel">
+        <div class="chip-row" role="group" aria-label="플랫폼 요율 빠른 선택">
+          <button type="button" class="chip" data-preset="smart-ing">스마트스토어 · 영세 · 네이버 유입</button>
+          <button type="button" class="chip" data-preset="smart-ext">스마트스토어 · 영세 · 외부 유입</button>
+          <button type="button" class="chip" data-preset="coupang-fashion">쿠팡 · 패션 10.5%</button>
+          <button type="button" class="chip" data-preset="coupang-digital">쿠팡 · 가전디지털 7.8%</button>
+          <button type="button" class="chip" data-preset="none">수수료 없음</button>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="price">
+            <span class="label">판매가 (고객 결제가, 부가세 포함)</span>
+            <span class="input-unit">
+              <input type="number" id="price" inputmode="numeric" min="0" step="100" value="29900">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">할인이 적용됐다면 실제 결제된 금액을 넣으세요.</span>
+          </label>
+
+          <label class="field" for="cost">
+            <span class="label">상품 원가 (매입가, 부가세 포함)</span>
+            <span class="input-unit">
+              <input type="number" id="cost" inputmode="numeric" min="0" step="100" value="12000">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">매입세액 공제를 받는 일반과세자는 부가세 포함 매입가를 그대로 넣으세요.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="fee1">
+            <span class="label">플랫폼 판매수수료율</span>
+            <span class="input-unit">
+              <input type="number" id="fee1" inputmode="decimal" min="0" max="50" step="0.001" value="3">
+              <span class="unit">%</span>
+            </span>
+            <span class="hint">요율이 부가세 별도로 표시된 플랫폼은 1.1을 곱한 값을 넣으세요(예: 쿠팡 10.5% → 11.55%).</span>
+          </label>
+
+          <label class="field" for="fee2">
+            <span class="label">결제·주문관리 수수료율</span>
+            <span class="input-unit">
+              <input type="number" id="fee2" inputmode="decimal" min="0" max="20" step="0.001" value="1.947">
+              <span class="unit">%</span>
+            </span>
+            <span class="hint">스마트스토어 네이버페이 주문관리 수수료(영세 1.947%). 쿠팡은 별도 결제수수료가 없어 0입니다.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="ship">
+            <span class="label">판매자가 부담하는 배송비</span>
+            <span class="input-unit">
+              <input type="number" id="ship" inputmode="numeric" min="0" step="100" value="3000">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">고객이 낸 배송비는 판매가에 더해 넣고, 여기에는 내가 쓰는 금액만 넣으세요.</span>
+          </label>
+
+          <label class="field" for="etc">
+            <span class="label">기타 비용 (포장·광고 등)</span>
+            <span class="input-unit">
+              <input type="number" id="etc" inputmode="numeric" min="0" step="100" value="500">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">포장재, 광고비, 반품 충당금을 건당으로 나눈 값입니다.</span>
+          </label>
+        </div>
+
+        <label class="field" for="target">
+          <span class="label">목표 순마진율</span>
+          <div class="range-row">
+            <input type="range" id="target" min="0" max="40" step="1" value="15">
+            <output id="target-out">15%</output>
+          </div>
+          <span class="hint">이 마진을 남기려면 판매가를 얼마로 잡아야 하는지 계산합니다.</span>
+        </label>
+
+        <div class="btn-row">
+          <button class="btn ghost" type="button" id="reset-btn">초기화</button>
+        </div>
+
+        <div class="result" id="margin-result" aria-live="polite">
+          <p class="total-label">건당 순이익</p>
+          <p class="total"><span id="out-profit">0</span><small>원</small></p>
+          <p class="sub" id="out-margin-summary"></p>
+
+          <dl class="kv">
+            <div><dt>플랫폼 정산금</dt><dd id="out-settle">-</dd></div>
+            <div><dt>납부할 부가세</dt><dd id="out-vat-pay">-</dd></div>
+            <div><dt>순마진율</dt><dd id="out-rate">-</dd></div>
+            <div><dt>손익분기 판매가</dt><dd id="out-be">-</dd></div>
+            <div><dt>목표 마진 판매가</dt><dd id="out-target-price">-</dd></div>
+            <div><dt>1만원당 남는 돈</dt><dd id="out-per-10k">-</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="margin-table">
+          <caption>판매가에서 빠지는 돈의 순서</caption>
+          <thead>
+            <tr><th scope="col">단계</th><th scope="col">계산</th><th scope="col" class="num">금액</th></tr>
+          </thead>
+          <tbody id="margin-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>온라인 판매에서 부가세를 빼먹으면 생기는 일</h2>
+      <p>
+        온라인 판매가는 대부분 부가세가 포함된 금액입니다. 29,900원에 팔았다면 그중 2,718원은
+        내 매출이 아니라 나중에 내야 할 부가세입니다. 여기에 매입할 때 낸 부가세를 빼고
+        남은 금액을 신고·납부합니다.
+      </p>
+      <p>
+        그래서 마진을 계산할 때 <strong>판매가에서 원가와 수수료만 빼면 실제보다 많이 남는 것처럼 보입니다.</strong>
+        이 계산기는 매출 부가세에서 매입 부가세를 뺀 차액을 비용으로 넣습니다.
+        일반과세자 기준이며, 간이과세자는 업종별 부가율로 계산해 금액이 달라집니다.
+      </p>
+
+      <h3>플랫폼 수수료는 요율 표기가 제각각입니다</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>2026년 확인된 플랫폼 수수료 (요율은 정책 변경으로 달라질 수 있음)</caption>
+          <thead>
+            <tr><th scope="col">플랫폼</th><th scope="col">수수료 구조</th><th scope="col" class="num">요율</th><th scope="col">부가세</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>스마트스토어</td><td>판매수수료(네이버 유입)</td><td class="num">3.0%</td><td>포함 표기</td></tr>
+            <tr><td>스마트스토어</td><td>판매수수료(판매자 마케팅 링크 유입)</td><td class="num">1.0%</td><td>포함 표기</td></tr>
+            <tr><td>스마트스토어</td><td>네이버페이 주문관리(연매출 3억 이하)</td><td class="num">1.947%</td><td>포함 표기</td></tr>
+            <tr><td>쿠팡 마켓플레이스</td><td>카테고리별 판매수수료</td><td class="num">4~10.9%</td><td>별도(×1.1)</td></tr>
+            <tr><td>쿠팡 마켓플레이스</td><td>서비스 이용료(월 매출 100만원 이상)</td><td class="num">월 55,000원</td><td>포함</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        쿠팡 요율은 부가세 별도로 안내되므로 실제 부담은 표시 요율의 1.1배입니다. 패션 10.5%면 11.55%로 넣어야 맞습니다.
+        스마트스토어는 카테고리별 요율이 없고, 유입 경로와 매출 등급으로 갈립니다.
+      </p>
+      <div class="callout">
+        <strong>쿠팡 서비스 이용료는 건당이 아니라 월 고정입니다.</strong>
+        월 매출 100만원 이상이면 월 55,000원이 붙습니다. 100개를 팔면 개당 550원,
+        10개를 팔면 개당 5,500원이 되어 적게 팔수록 마진을 크게 깎습니다.
+        이 계산기의 &lsquo;기타 비용&rsquo;에 개당 몫을 넣어 반영하세요.
+      </div>
+    </section>
+
+    <section>
+      <h2>손익분기와 목표 마진은 이렇게 구했습니다</h2>
+      <p>
+        판매가 <em>P</em>, 매입가 <em>C</em>, 수수료율 <em>f</em>, 배송비 <em>S</em>, 기타비용 <em>O</em>라고 하면
+        순이익은 다음과 같습니다. 부가세는 매출 부가세에서 매입 부가세를 뺀 <em>(P − C) ÷ 11</em>을 냅니다.
+      </p>
+      <p style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto">
+        순이익 = P × (10/11 − f) − C × 10/11 − S − O
+      </p>
+      <p>
+        순이익이 0이 되는 판매가가 손익분기 판매가입니다. 목표 마진율 <em>m</em>을 남기려면
+        <em>P × (10/11 − f − m) = C × 10/11 + S + O</em>이므로, 그 값을 만족하는 판매가를 계산합니다.
+        수수료율과 목표 마진을 더한 값이 10/11(약 90.9%)을 넘으면 어떤 가격을 잡아도 목표를 이룰 수 없어
+        계산기가 &ldquo;도달 불가&rdquo;로 표시합니다.
+      </p>
+
+      <h3>이 계산에 들어가지 않은 것</h3>
+      <ul>
+        <li><strong>소득세</strong>: 사업소득세는 다른 소득과 합쳐 과세되므로 순이익에 반영하지 않았습니다.</li>
+        <li><strong>로켓그로스·풀필먼트 비용</strong>: 입출고비와 보관료는 건당 금액이 달라 &lsquo;기타 비용&rsquo;에 직접 넣어야 합니다.</li>
+        <li><strong>반품·교환 비용</strong>: 반품률을 안다면 기타 비용에 평균 반품 손실을 더해 넣으세요.</li>
+        <li><strong>간이과세자</strong>: 부가세 계산이 업종별 부가율 방식이라 이 계산기와 금액이 다릅니다.</li>
+        <li><strong>면세 사업자</strong>: 부가세가 붙지 않으므로 부가세 항목을 0으로 보고 계산하세요.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>29,900원에 팔면 부가세는 얼마인가요?</summary>
+          <div class="answer"><p>공급가액 27,181원, 부가세 2,719원입니다(27,181 × 10% = 2,718.1원, 원 단위 반올림). 매입가 12,000원짜리 상품이면 매입 부가세 1,090원을 빼고 1,629원을 납부합니다. 매입세액 공제를 받으려면 세금계산서나 신용카드 매출전표 등 적격 증빙이 있어야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>수수료율을 표시된 그대로 넣으면 왜 틀리나요?</summary>
+          <div class="answer"><p>플랫폼마다 요율에 부가세가 포함된 곳과 별도인 곳이 다르기 때문입니다. 스마트스토어는 포함 표기라 그대로 넣으면 되고, 쿠팡은 별도 표기라 1.1을 곱해야 실제 빠지는 금액이 됩니다. 판매자센터의 정산 내역에서 실제 차감액을 한 번 대조해 보면 확실합니다.</p></div>
+        </details>
+        <details>
+          <summary>마진율은 판매가 대비인가요, 원가 대비인가요?</summary>
+          <div class="answer"><p>이 계산기의 순마진율은 판매가 대비 비율입니다. 원가 대비 마진(마크업)을 보려면 순이익을 원가로 나누면 됩니다. 29,900원에 팔아 10,000원이 남았다면 판매가 대비 33%, 원가 12,000원 대비 83%입니다. 같은 돈이라도 기준에 따라 숫자가 크게 달라집니다.</p></div>
+        </details>
+        <details>
+          <summary>무료배송인데 배송비를 어떻게 넣나요?</summary>
+          <div class="answer"><p>고객이 낸 배송비가 없으니 판매가에 배송비를 얹어 받은 셈입니다. 실제로 내가 택배사에 내는 금액을 &lsquo;판매자가 부담하는 배송비&rsquo;에 넣으세요. 반대로 고객이 배송비를 따로 냈다면 판매가에 그 금액을 더하고, 내가 내는 비용은 그대로 넣습니다.</p></div>
+        </details>
+        <details>
+          <summary>적자 상품인지 어떻게 빨리 알 수 있나요?</summary>
+          <div class="answer"><p>이 계산기에서 순이익이 0보다 작으면 지금 가격으로는 팔수록 손해입니다. 손익분기 판매가보다 현재 판매가가 낮은지 보면 바로 알 수 있습니다. 수수료율이 높은 카테고리라면 가격을 올리거나, 묶음 판매로 배송비 비중을 줄이거나, 원가를 다시 협상하는 순서로 검토하세요.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>자료 기준</h2>
+      <ul>
+        <li>부가가치세율 10%: 부가가치세법 제30조. 영세율·면세 품목은 별도.</li>
+        <li>스마트스토어 판매수수료 3%(VAT 포함 표기)와 마케팅 1%, 네이버페이 주문관리 수수료 영세 1.947%: 네이버 스마트스토어센터 수수료 안내(2025년 6월 2일 결제분부터 적용된 체계).</li>
+        <li>쿠팡 카테고리별 판매수수료 4~10.9%(VAT 별도), 월 매출 100만원 이상 서비스 이용료 55,000원: 쿠팡 마켓플레이스 수수료 안내.</li>
+        <li>요율은 판매자 등급·카테고리·프로모션에 따라 달라지며, 정산 시 판매자센터 고지가 우선합니다.</li>
+      </ul>
+      <p class="small">마지막 확인: 2026년 12월 5일</p>
+
+      <h3>다른 계산기</h3>
+      <div class="related">
+        <a href="/tools/salary-calc.html">월급 실수령액</a>
+        <a href="/tools/electricity-bill.html">주택용 전기요금</a>
+        <a href="/tools/pyeong-calc.html">평수 변환</a>
+        <a href="/tools/image-resize.html">이미지 변환</a>
+        <a href="/">전체 도구 보기</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <p><strong>생활 계산소</strong> · 운영자 김경민</p>
+      <p>문의: <a href="mailto:smartkimgm@gmail.com">smartkimgm@gmail.com</a></p>
+      <p class="small">계산 결과는 참고용이며, 실제 정산·세액은 플랫폼 정산 내역과 세무 신고 자료를 따릅니다.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="/">홈</a>
+      <a href="/data/schedule-board.html">생활 일정판</a>
+      <a href="/data/yangsan-courses.html">양산 강좌</a>
+      <a href="/tools/salary-calc.html">실수령액</a>
+      <a href="/tools/vat-margin.html">부가세·마진</a>
+      <a href="/tools/image-resize.html">이미지 변환</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var won = new Intl.NumberFormat("ko-KR");
+  var el = {
+    vatInput: document.getElementById("vat-input"),
+    vatMode: document.getElementById("vat-mode"),
+    supply: document.getElementById("out-supply"),
+    vat: document.getElementById("out-vat"),
+    total: document.getElementById("out-total"),
+    vatSub: document.getElementById("out-vat-sub"),
+    vatTable: document.getElementById("vat-table-body"),
+    price: document.getElementById("price"),
+    cost: document.getElementById("cost"),
+    fee1: document.getElementById("fee1"),
+    fee2: document.getElementById("fee2"),
+    ship: document.getElementById("ship"),
+    etc: document.getElementById("etc"),
+    target: document.getElementById("target"),
+    targetOut: document.getElementById("target-out"),
+    profit: document.getElementById("out-profit"),
+    summary: document.getElementById("out-margin-summary"),
+    settle: document.getElementById("out-settle"),
+    vatPay: document.getElementById("out-vat-pay"),
+    rate: document.getElementById("out-rate"),
+    be: document.getElementById("out-be"),
+    targetPrice: document.getElementById("out-target-price"),
+    per10k: document.getElementById("out-per-10k"),
+    marginBody: document.getElementById("margin-body")
+  };
+
+  var PRESETS = {
+    "smart-ing": { fee1: 3.0, fee2: 1.947 },
+    "smart-ext": { fee1: 1.0, fee2: 1.947 },
+    "coupang-fashion": { fee1: 11.55, fee2: 0 },
+    "coupang-digital": { fee1: 8.58, fee2: 0 },
+    "none": { fee1: 0, fee2: 0 }
+  };
+
+  function num(input, fallback) {
+    var v = parseFloat(input.value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+
+  function renderVat() {
+    var value = num(el.vatInput, 0);
+    var supply, vat, total;
+    if (el.vatMode.value === "included") {
+      supply = Math.floor(value * 10 / 11 + 1e-6);
+      vat = value - supply;
+      total = value;
+      el.vatSub.textContent = "부가세 포함 " + won.format(value) + "원을 1.1로 나눈 값입니다. 세금계산서의 공급가액 칸에 적는 금액입니다.";
+    } else {
+      supply = value;
+      vat = Math.round(value * 0.1);
+      total = supply + vat;
+      el.vatSub.textContent = "공급가액 " + won.format(supply) + "원에 부가세 10%를 더한 금액입니다.";
+    }
+    el.supply.textContent = won.format(supply);
+    el.vat.textContent = won.format(vat) + "원";
+    el.total.textContent = won.format(total) + "원";
+  }
+
+  function buildVatTable() {
+    var values = [11000, 33000, 55000, 110000, 299000, 550000, 1100000, 3300000];
+    el.vatTable.innerHTML = "";
+    values.forEach(function (v) {
+      var supply = Math.floor(v * 10 / 11 + 1e-6);
+      var vat = v - supply;
+      var tr = document.createElement("tr");
+      tr.style.cursor = "pointer";
+      tr.title = "이 금액으로 계산하기";
+      tr.innerHTML = "<td>" + won.format(v) + "원</td><td class='num'>" + won.format(supply)
+        + "원</td><td class='num'>" + won.format(vat) + "원</td><td class='small'>공급가액 "
+        + won.format(supply) + " + 부가세 " + won.format(vat) + "</td>";
+      tr.addEventListener("click", function () {
+        el.vatMode.value = "included";
+        el.vatInput.value = v;
+        renderVat();
+        el.vatInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      el.vatTable.appendChild(tr);
+    });
+  }
+
+  function marginCalc(price, cost, f, ship, etc) {
+    var net = 10 / 11;
+    var vatPay = (price - cost) / 11;
+    var fee = price * (f / 100);
+    var profit = price - cost - vatPay - fee - ship - etc;
+    var settle = price - fee;
+    var denom = net - f / 100;
+    var be = denom > 0 ? (cost * net + ship + etc) / denom : null;
+    return { vatPay: vatPay, fee: fee, profit: profit, settle: settle, be: be, net: net };
+  }
+
+  function renderMargin() {
+    var price = num(el.price, 0);
+    var cost = num(el.cost, 0);
+    var f = num(el.fee1, 0) + num(el.fee2, 0);
+    var ship = num(el.ship, 0);
+    var etc = num(el.etc, 0);
+    var targetPct = parseFloat(el.target.value) || 0;
+    el.targetOut.textContent = targetPct + "%";
+
+    var r = marginCalc(price, cost, f, ship, etc);
+    var rate = price > 0 ? (r.profit / price * 100) : 0;
+
+    el.profit.textContent = won.format(Math.round(r.profit));
+    el.summary.textContent = "판매가 " + won.format(price) + "원 · 수수료율 "
+      + f.toFixed(3).replace(/\.?0+$/, "") + "% · 원가 " + won.format(cost)
+      + "원 · 배송 " + won.format(ship) + "원 · 기타 " + won.format(etc) + "원";
+    el.profit.style.color = r.profit < 0 ? "#b3261e" : "";
+
+    el.settle.textContent = won.format(Math.round(r.settle)) + "원";
+    el.vatPay.textContent = won.format(Math.round(r.vatPay)) + "원";
+    el.rate.textContent = rate.toFixed(1) + "%";
+    el.be.textContent = r.be === null ? "도달 불가" : won.format(Math.ceil(r.be / 10) * 10) + "원";
+    el.per10k.textContent = price > 0 ? won.format(Math.round(r.profit / price * 10000)) + "원" : "-";
+
+    var denomT = r.net - f / 100 - targetPct / 100;
+    var need = denomT > 0 ? (cost * r.net + ship + etc) / denomT : null;
+    el.targetPrice.textContent = need === null ? "도달 불가" : won.format(Math.ceil(need / 10) * 10) + "원";
+
+    var rows = [
+      ["판매가", "고객 결제가(부가세 포함)", price],
+      ["플랫폼 수수료", "판매가 × " + f.toFixed(3).replace(/\.?0+$/, "") + "%", -r.fee],
+      ["상품 원가", "매입가(부가세 포함)", -cost],
+      ["납부 부가세", "(판매가 − 원가) ÷ 11", -r.vatPay],
+      ["배송비", "판매자 부담", -ship],
+      ["기타 비용", "포장·광고·반품 충당", -etc]
+    ];
+    el.marginBody.innerHTML = "";
+    rows.forEach(function (row) {
+      var tr = document.createElement("tr");
+      var value = row[2];
+      tr.innerHTML = "<td>" + row[0] + "</td><td class='small'>" + row[1] + "</td><td class='num'>"
+        + (value < 0 ? "−" : "") + won.format(Math.abs(Math.round(value))) + "원</td>";
+      el.marginBody.appendChild(tr);
+    });
+    var total = document.createElement("tr");
+    total.className = "highlight";
+    total.innerHTML = "<td>순이익</td><td class='small'>판매가 − 수수료 − 원가 − 부가세 − 배송 − 기타</td>"
+      + "<td class='num'>" + (r.profit < 0 ? "−" : "") + won.format(Math.abs(Math.round(r.profit))) + "원</td>";
+    el.marginBody.appendChild(total);
+  }
+
+  el.vatInput.addEventListener("input", renderVat);
+  el.vatMode.addEventListener("change", renderVat);
+
+  [el.price, el.cost, el.fee1, el.fee2, el.ship, el.etc, el.target].forEach(function (input) {
+    input.addEventListener("input", renderMargin);
+    input.addEventListener("change", renderMargin);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (chip) {
+    chip.addEventListener("click", function () {
+      var preset = PRESETS[chip.getAttribute("data-preset")];
+      if (!preset) return;
+      el.fee1.value = preset.fee1;
+      el.fee2.value = preset.fee2;
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
+        c.classList.remove("active");
+      });
+      chip.classList.add("active");
+      renderMargin();
+    });
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    el.price.value = 29900;
+    el.cost.value = 12000;
+    el.fee1.value = 3;
+    el.fee2.value = 1.947;
+    el.ship.value = 3000;
+    el.etc.value = 500;
+    el.target.value = 15;
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
+      c.classList.remove("active");
+    });
+    renderMargin();
+  });
+
+  buildVatTable();
+  renderVat();
+  renderMargin();
+})();
+</script>
+</body>
+</html>
