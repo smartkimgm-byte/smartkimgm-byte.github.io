@@ -337,6 +337,8 @@ FOOT = """  </div>
     </nav>
   </div>
 </footer>
+</body>
+</html>
 """
 
 
