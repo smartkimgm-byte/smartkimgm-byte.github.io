@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생활 계산소 - 전기요금·평수·볼트 규격 계산기</title>
+<meta name="description" content="주택용 전기요금 누진세 계산, 평수와 제곱미터 변환, 미터 나사 M3~M24 볼트·드릴 규격표를 무료로 계산합니다. 회원가입 없이 바로 사용하고 입력값은 브라우저 밖으로 나가지 않습니다.">
+<meta name="keywords" content="전기요금 계산기, 누진세 계산, 평수 계산, 제곱미터 변환, 볼트 규격표, 드릴 사이즈, 기초홀">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="생활 계산소 - 전기요금·평수·볼트 규격 계산기">
+<meta property="og:description" content="매일 쓰는 계산을 한 화면에서. 주택용 전기요금, 평수 변환, 볼트·드릴 규격표를 무료로 제공합니다.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='56%25' font-family='sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='middle'%3E%C2%B7%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" style="padding-top:52px">
+      <span class="eyebrow">무료 · 회원가입 없음</span>
+      <h1>매달 나오는 고지서부터<br>공구함 속 나사까지, 숫자로 확인하세요</h1>
+      <p class="lead">
+        전기요금 누진 구간, 평수와 제곱미터, 볼트에 맞는 드릴 날. 생활에서 자주 헷갈리지만
+        틀리면 돈이 새는 계산을 공식 기준으로 정리했습니다.
+      </p>
+    </section>
+
+    <section id="tools">
+      <h2>계산기</h2>
+      <p class="section-desc">각 도구는 별도 설치나 로그인 없이 브라우저에서 바로 작동합니다.</p>
+
+      <div class="card-grid">
+        <a class="tool-card" href="/tools/electricity-bill.html">
+          <span class="tool-tag">전기</span>
+          <h3>주택용 전기요금 계산기</h3>
+          <p>
+            한 달 사용량을 넣으면 누진 3단계 전력량요금과 기본요금, 기후환경요금,
+            연료비조정요금, 부가세와 전력산업기반기금까지 계산합니다.
+          </p>
+          <span class="go">계산하기 &rarr;</span>
+        </a>
+
+        <a class="tool-card" href="/tools/pyeong-calc.html">
+          <span class="tool-tag">면적</span>
+          <h3>평수 · 제곱미터 변환기</h3>
+          <p>
+            1평은 3.305785제곱미터. 평과 ㎡를 위아래 어느 쪽에 입력해도 즉시 바뀌며,
+            아파트 전용면적 59·84㎡처럼 자주 보는 값은 표로 정리했습니다.
+          </p>
+          <span class="go">계산하기 &rarr;</span>
+        </a>
+
+        <a class="tool-card" href="/tools/bolt-drill.html">
+          <span class="tool-tag">공구</span>
+          <h3>볼트 · 드릴 규격표</h3>
+          <p>
+            M3부터 M24까지 보통나사의 피치, 탭 작업용 기초홀 크기, 볼트가 지나가는 관통홀,
+            육각머리 양구 치수를 한 표에서 검색합니다.
+          </p>
+          <span class="go">규격 찾기 &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>이 사이트를 만든 이유</h2>
+      <p class="section-desc">검색하면 비슷한 계산기가 많지만, 기준일이 없거나 계산식이 틀린 경우가 많았습니다.</p>
+      <p>
+        전기요금은 같은 사용량이라도 계절과 계약 종별에 따라 구간이 달라지고, 부가세와 기금을
+        빼고 계산한 금액을 그대로 보여 주는 곳이 많습니다. 볼트 규격표도 탭용 기초홀과 관통홀을
+        섞어 놓아서 실제로 드릴을 잡기 전에 다시 확인해야 합니다. 이 사이트는 각 도구마다
+        <strong>어떤 자료를 언제 기준으로 썼는지</strong>를 페이지 아래에 적어 두었습니다.
+      </p>
+      <ul>
+        <li>계산식과 요금표는 한국전력공사 공개 자료와 전기사업법 시행령을 기준으로 합니다.</li>
+        <li>입력한 값은 서버로 보내지 않습니다. 계산은 모두 사용자의 브라우저 안에서 끝납니다.</li>
+        <li>광고가 붙어도 계산 결과와 설명에는 영향을 주지 않습니다.</li>
+        <li>오류를 발견하면 알려 주시면 확인 후 바로 고칩니다. 문의는 사이트 소개 페이지에 있습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 찾는 계산</h2>
+      <p class="section-desc">도구 안에서 바로 확인할 수 있는 대표 값입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>주택용 전기요금(저압, 기타계절, 2026년 4분기 단가) 기준 예상 청구액</caption>
+          <thead>
+            <tr><th scope="col">월 사용량</th><th scope="col">누진 단계</th><th scope="col">예상 청구액</th><th scope="col">1kWh당 평균</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>200kWh</td><td>1단계</td><td>31,220원</td><td>156원</td></tr>
+            <tr><td>300kWh</td><td>2단계</td><td>57,760원</td><td>193원</td></tr>
+            <tr><td>400kWh</td><td>2단계</td><td>83,530원</td><td>209원</td></tr>
+            <tr><td>450kWh</td><td>3단계</td><td>108,050원</td><td>240원</td></tr>
+            <tr><td>500kWh</td><td>3단계</td><td>126,160원</td><td>252원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">복지할인, 대가족 할인, TV 수신료는 반영하지 않은 값입니다. 정확한 금액은 <a href="/tools/electricity-bill.html">전기요금 계산기</a>에서 사용량과 계절을 넣어 확인하세요.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>자주 쓰는 면적 변환</caption>
+          <thead>
+            <tr><th scope="col">제곱미터(㎡)</th><th scope="col">평</th><th scope="col">제곱미터(㎡)</th><th scope="col">평</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>59㎡</td><td>17.85평</td><td>10평</td><td>33.06㎡</td></tr>
+            <tr><td>74㎡</td><td>22.39평</td><td>20평</td><td>66.12㎡</td></tr>
+            <tr><td>84㎡</td><td>25.41평</td><td>24평</td><td>79.34㎡</td></tr>
+            <tr><td>101㎡</td><td>30.55평</td><td>30평</td><td>99.17㎡</td></tr>
+            <tr><td>134㎡</td><td>40.54평</td><td>34평</td><td>112.40㎡</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>준비 중인 도구</h2>
+      <p class="section-desc">필요한 계산이 있으면 알려 주세요. 실제로 쓰는 것부터 만듭니다.</p>
+      <ul>
+        <li>연비 · 주행거리 계산기</li>
+        <li>단위 환산(무게, 길이, 온도)</li>
+        <li>할부 · 이자 간단 계산기</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <p><strong>생활 계산소</strong> · 운영자 김경민</p>
+      <p>문의: <a href="mailto:smartkimgm@gmail.com">smartkimgm@gmail.com</a></p>
+      <p class="small">계산 결과는 참고용이며, 실제 청구 금액과 규격은 공급 기관 및 제조사 자료를 따릅니다.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="/">홈</a>
+      <a href="/tools/electricity-bill.html">전기요금</a>
+      <a href="/tools/pyeong-calc.html">평수 변환</a>
+      <a href="/tools/bolt-drill.html">볼트 규격</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

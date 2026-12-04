@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smartkimgm-byte.github.io/sitemap.xml

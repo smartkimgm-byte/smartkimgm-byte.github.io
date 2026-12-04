@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>볼트 규격표 · 기초홀(드릴) 사이즈 - M3~M24 미터나사 - 생활 계산소</title>
+<meta name="description" content="M3부터 M24까지 미터 보통나사의 피치, 탭 작업용 기초홀 크기, 볼트가 지나가는 관통홀, 육각머리 양구(스패너) 치수를 한 표에서 검색합니다. 호칭경과 피치로 기초홀도 계산.">
+<meta name="keywords" content="볼트 규격표, 드릴 사이즈, 기초홀, 탭 드릴, 미터나사 피치, M8 기초홀, M10 드릴, 육각볼트 양구">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/tools/bolt-drill.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="볼트 규격표 · 기초홀(드릴) 사이즈 - M3~M24">
+<meta property="og:description" content="미터 보통나사 피치와 탭 기초홀, 관통홀, 스패너 치수를 한 표에서 확인하세요.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/tools/bolt-drill.html">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span>볼트 · 드릴 규격표
+    </nav>
+
+    <section class="tool-head">
+      <h1>볼트 · 드릴 규격표</h1>
+      <p class="lead">
+        M3부터 M24까지 미터 보통나사의 피치와 탭 작업용 기초홀, 볼트가 지나가는 관통홀,
+        육각머리 양구 치수를 한 표에 모았습니다. 규격을 입력하면 해당 줄만 남습니다.
+      </p>
+      <p class="meta-line">기준: KS · ISO 미터 보통나사(거친나사) · 관통홀은 ISO 273 중간 끼워맞춤 · 2026년 12월 4일 확인</p>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="panel">
+        <label class="field" for="filter">
+          <span class="label">규격 검색</span>
+          <input type="search" id="filter" placeholder="예: M8, 10, 12" autocomplete="off" aria-describedby="filter-hint">
+          <span class="hint" id="filter-hint">숫자만 넣어도 됩니다. 표에 없는 값은 아래 계산기로 기초홀을 구하세요.</span>
+        </label>
+        <p class="small" id="filter-count" style="margin:0"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table id="bolt-table">
+          <caption>미터 보통나사 규격표 (단위: mm)</caption>
+          <thead>
+            <tr>
+              <th scope="col">나사</th>
+              <th scope="col" class="num">피치</th>
+              <th scope="col" class="num">기초홀<br>(탭용)</th>
+              <th scope="col" class="num">관통홀<br>(보통)</th>
+              <th scope="col" class="num">관통홀<br>(정밀)</th>
+              <th scope="col" class="num">육각 양구<br>(스패너)</th>
+            </tr>
+          </thead>
+          <tbody id="bolt-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        기초홀은 탭으로 암나사를 낼 때 뚫는 구멍입니다. 관통홀은 볼트가 그냥 지나가는 구멍으로,
+        보통은 헐겁게, 정밀은 위치가 정확해야 할 때 씁니다. 육각 양구는 KS · ISO 4017 계열 육각볼트 기준이고,
+        같은 M10이라도 제품에 따라 16mm인 경우가 있습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>기초홀 계산기</h2>
+      <p class="section-desc">표에 없는 규격이나 가는나사(세목)는 호칭경과 피치로 직접 계산하세요. 기초홀 ≈ 호칭경 − 피치입니다.</p>
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="dia">
+            <span class="label">호칭경</span>
+            <span class="input-unit">
+              <input type="number" id="dia" inputmode="decimal" min="0" max="100" step="0.1" value="10">
+              <span class="unit">mm</span>
+            </span>
+            <span class="hint">M10이면 10</span>
+          </label>
+          <label class="field" for="pitch">
+            <span class="label">피치</span>
+            <span class="input-unit">
+              <input type="number" id="pitch" inputmode="decimal" min="0.1" max="10" step="0.05" value="1.5">
+              <span class="unit">mm</span>
+            </span>
+            <span class="hint">M10 보통나사는 1.5, 가는나사는 1.25 · 1.0</span>
+          </label>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="total-label">탭 기초홀 (권장)</p>
+          <p class="total"><span id="out-hole">8.5</span><small>mm</small></p>
+          <p class="sub" id="out-hole-line">계산값 8.5mm · 가까운 드릴 규격 8.5mm</p>
+          <p class="small" style="margin:12px 0 0">
+            실행 지름(구멍 안쪽 나사산 지름)은 약 <span id="out-minor">8.38</span>mm입니다.
+            재질과 탭 종류에 따라 0.1mm 안팎 조정이 필요할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>규격표 읽는 법</h2>
+      <h3>M10 × 1.5가 뜻하는 것</h3>
+      <p>
+        M은 미터나사, 10은 나사의 바깥지름(호칭경) 10mm, 1.5는 나사산 사이 거리인 피치 1.5mm입니다.
+        보통나사는 피치를 생략하고 M10이라고만 적기도 합니다. 같은 M10이라도 피치가 1.25나 1.0인
+        가는나사가 있어서, 나사가 잘 안 들어갈 때는 피치가 다른 제품인지 먼저 확인해야 합니다.
+      </p>
+      <h3>기초홀은 왜 호칭경보다 작은가</h3>
+      <p>
+        탭은 구멍 안쪽을 깎아 나사산을 만들기 때문에, 구멍을 나사 바깥지름만큼 뚫으면 깎을 살이
+        남지 않습니다. 그래서 호칭경에서 피치를 뺀 크기로 뚫습니다. M8(피치 1.25)이면 8 − 1.25 = 6.75mm,
+        실제 드릴 규격으로는 6.8mm를 씁니다. 이 값보다 크게 뚫으면 나사산이 얕아져 힘이 약해지고,
+        작게 뚫으면 탭이 부러지기 쉽습니다.
+      </p>
+      <h3>관통홀은 왜 더 큰가</h3>
+      <p>
+        볼트가 지나가는 구멍은 나사를 내지 않으므로 여유가 필요합니다. 구멍이 볼트 지름과 똑같으면
+        볼트를 넣기도 어렵고, 구멍 위치가 조금만 어긋나도 조립이 안 됩니다. 그래서 M8에는 9mm,
+        M10에는 11mm처럼 1~2mm 큰 드릴을 씁니다. 두 판을 겹쳐 조립할 때는 정밀 쪽을, 용접 구조물처럼
+        여유가 필요한 곳은 보통 쪽을 씁니다.
+      </p>
+      <h3>볼트 머리와 스패너</h3>
+      <p>
+        육각볼트의 스패너 사이즈는 나사 지름이 아니라 머리의 맞대기 폭(양구)으로 정해집니다.
+        M8은 13mm, M10은 17mm, M12는 19mm가 KS · ISO 4017 계열의 일반 값입니다. 오래된 일본식
+        부품이나 일부 수입 볼트는 M10이 16mm, M12가 18mm이므로, 작업 전에 실제 머리를 재 보는 것이
+        가장 확실합니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>작업 전에 확인할 것</h2>
+      <ul>
+        <li><strong>재질</strong>: 스테인리스는 가공 경화가 있어 탭이 잘 부러집니다. 기초홀을 규격보다 0.1mm 크게 뚫고, 절삭유를 쓰고, 반 회전마다 되돌려 칩을 빼는 방식이 안전합니다.</li>
+        <li><strong>알루미늄</strong>: 나사산이 뭉개지기 쉬워 기초홀을 규격보다 조금 작게 잡는 경우가 있습니다. 다만 무리하게 조이면 나사산이 늘어나므로 토크를 낮추는 편이 낫습니다.</li>
+        <li><strong>판 두께</strong>: 얇은 판에 탭을 내면 나사산 수가 모자라 힘을 못 버팁니다. 판 두께가 나사 지름보다 얇으면 리벳너트나 판 너트를 검토하세요.</li>
+        <li><strong>강도 구분</strong>: 볼트 머리에 4.8, 8.8, 10.9, 12.9가 찍혀 있습니다. 앞자리는 인장강도, 뒷자리는 항복강도 비율입니다. 같은 크기라도 8.8과 4.8은 버티는 힘이 두 배 가까이 차이 납니다.</li>
+        <li><strong>나사산 손상</strong>: 기초홀을 다시 뚫는 것보다 한 단계 큰 규격으로 키우는 편이 간단할 때가 많습니다. M8 자리가 망가졌다면 M10으로 넓히고 볼트도 함께 바꿉니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>기초홀과 관통홀, 헷갈립니다</summary>
+          <div class="answer"><p>기초홀은 나사를 새로 낼 때 뚫는 구멍이고, 관통홀은 이미 있는 볼트가 지나가도록 뚫는 구멍입니다. M10 기준으로 기초홀은 8.5mm, 관통홀은 11mm 안팎입니다. 같은 M10이라도 목적에 따라 드릴이 전혀 다릅니다.</p></div>
+        </details>
+        <details>
+          <summary>M8 탭을 내려는데 6.8mm 드릴이 없습니다</summary>
+          <div class="answer"><p>6.5mm나 7mm로 대신 뚫는 경우가 많은데, 6.5mm는 너무 작아 탭이 부러질 위험이 크고 7mm는 나사산이 얕아집니다. 6.8mm는 흔한 규격이므로 공구점에서 쉽게 구할 수 있습니다. 꼭 대체해야 한다면 6.5mm로 뚫고 탭을 천천히 돌리면서 절삭유를 충분히 쓰세요.</p></div>
+        </details>
+        <details>
+          <summary>M10 볼트에 17mm 스패너가 안 맞습니다</summary>
+          <div class="answer"><p>M10 육각볼트의 양구는 규격에 따라 16mm와 17mm 두 가지가 있습니다. ISO 4014(부분나사) 계열은 16mm, ISO 4017(전나사) · KS 계열은 17mm인 경우가 많습니다. 16mm와 17mm 렌치를 둘 다 준비하거나, 볼트 머리를 버니어캘리퍼스로 재 보세요.</p></div>
+        </details>
+        <details>
+          <summary>가는나사(세목)는 어떻게 계산하나요</summary>
+          <div class="answer"><p>같은 공식에 실제 피치를 넣으면 됩니다. 예를 들어 M10 × 1.25는 10 − 1.25 = 8.75mm, M12 × 1.25는 10.75mm입니다. 가는나사는 진동에 강해 자동차·기계 부품에 쓰이지만, 같은 지름의 보통나사와 피치가 달라 서로 끼울 수 없습니다.</p></div>
+        </details>
+        <details>
+          <summary>인치 나사(유니파이)도 있나요</summary>
+          <div class="answer"><p>이 표는 미터나사만 다룹니다. 1/4-20 UNC처럼 인치로 표기된 나사는 규격 체계가 달라 드릴 사이즈도 다릅니다. 배관용 PT, NPT 나사도 별도 규격입니다. 인치 나사가 섞여 있는 설비라면 나사 게이지로 피치를 확인하는 것이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>표의 값과 실제 체결감이 다릅니다</summary>
+          <div class="answer"><p>도금 두께, 열처리, 나사 정밀도(6g 등)에 따라 체결감이 달라집니다. 특히 무전해 니켈 도금이나 아연 도금이 두껍게 입은 볼트는 끼워 넣는 구멍에서 뻑뻑할 수 있습니다. 조립이 목적이라면 관통홀을 한 단계 크게 잡는 편이 낫습니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>자료 기준</h2>
+      <ul>
+        <li>피치와 호칭경: KS B 0201 · ISO 261 미터 보통나사 1계열.</li>
+        <li>탭 기초홀: 호칭경 − 피치로 계산한 값. KS · ISO 권장 탭 드릴 표와 대조.</li>
+        <li>관통홀: ISO 273 구멍 치수(정밀 · 중간 · 헐거움) 중 중간과 정밀.</li>
+        <li>육각 양구: KS B 1002 · ISO 4017 육각볼트 머리 치수.</li>
+        <li>강도 구분 표기: KS B 0233 · ISO 898-1.</li>
+      </ul>
+      <p class="small">마지막 확인: 2026년 12월 4일</p>
+
+      <h3>다른 계산기</h3>
+      <div class="related">
+        <a href="/tools/electricity-bill.html">주택용 전기요금 계산기</a>
+        <a href="/tools/pyeong-calc.html">평수 · 제곱미터 변환기</a>
+        <a href="/">전체 도구 보기</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <p><strong>생활 계산소</strong> · 운영자 김경민</p>
+      <p>문의: <a href="mailto:smartkimgm@gmail.com">smartkimgm@gmail.com</a></p>
+      <p class="small">계산 결과는 참고용이며, 실제 청구 금액과 규격은 공급 기관 및 제조사 자료를 따릅니다.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="/">홈</a>
+      <a href="/tools/electricity-bill.html">전기요금</a>
+      <a href="/tools/pyeong-calc.html">평수 변환</a>
+      <a href="/tools/bolt-drill.html">볼트 규격</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // 나사, 피치, 기초홀, 관통홀(보통), 관통홀(정밀), 육각 양구
+  var BOLTS = [
+    ["M3", 0.5, 2.5, 3.4, 3.2, 5.5],
+    ["M4", 0.7, 3.3, 4.5, 4.3, 7],
+    ["M5", 0.8, 4.2, 5.5, 5.3, 8],
+    ["M6", 1.0, 5.0, 6.6, 6.4, 10],
+    ["M8", 1.25, 6.8, 9.0, 8.4, 13],
+    ["M10", 1.5, 8.5, 11.0, 10.5, 17],
+    ["M12", 1.75, 10.2, 13.5, 13.0, 19],
+    ["M14", 2.0, 12.0, 15.5, 15.0, 22],
+    ["M16", 2.0, 14.0, 17.5, 17.0, 24],
+    ["M18", 2.5, 15.5, 20.0, 19.0, 27],
+    ["M20", 2.5, 17.5, 22.0, 21.0, 30],
+    ["M22", 2.5, 19.5, 24.0, 23.0, 32],
+    ["M24", 3.0, 21.0, 26.0, 25.0, 36]
+  ];
+
+  var body = document.getElementById("bolt-body");
+  var filter = document.getElementById("filter");
+  var count = document.getElementById("filter-count");
+
+  function fmt(v) {
+    return (Math.round(v * 100) / 100).toString();
+  }
+
+  function build(rows) {
+    body.innerHTML = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td><strong>" + r[0] + "</strong></td>"
+        + "<td class='num'>" + fmt(r[1]) + "mm</td>"
+        + "<td class='num'>" + fmt(r[2]) + "mm</td>"
+        + "<td class='num'>" + fmt(r[3]) + "mm</td>"
+        + "<td class='num'>" + fmt(r[4]) + "mm</td>"
+        + "<td class='num'>" + fmt(r[5]) + "mm</td>";
+      body.appendChild(tr);
+    });
+    count.textContent = rows.length === BOLTS.length
+      ? "전체 " + BOLTS.length + "개 규격"
+      : rows.length + "개 규격 표시 중 (전체 " + BOLTS.length + "개)";
+  }
+
+  filter.addEventListener("input", function () {
+    var q = filter.value.replace(/[^0-9.]/g, "");
+    if (!q) { build(BOLTS); return; }
+    var rows = BOLTS.filter(function (r) {
+      return r[0].substring(1) === q || fmt(r[1]) === q || fmt(r[2]) === q || fmt(r[3]) === q || fmt(r[4]) === q;
+    });
+    build(rows);
+    if (rows.length === 0) build([]);
+  });
+
+  // 기초홀 계산기
+  var dia = document.getElementById("dia");
+  var pitch = document.getElementById("pitch");
+  var outHole = document.getElementById("out-hole");
+  var outLine = document.getElementById("out-hole-line");
+  var outMinor = document.getElementById("out-minor");
+
+  function calcHole() {
+    var d = parseFloat(dia.value);
+    var p = parseFloat(pitch.value);
+    if (!isFinite(d) || !isFinite(p) || d <= 0 || p <= 0 || p > d) {
+      outHole.textContent = "-";
+      outLine.textContent = "호칭경과 피치를 확인하세요.";
+      outMinor.textContent = "-";
+      return;
+    }
+    var hole = d - p;
+    outHole.textContent = fmt(hole);
+    outLine.textContent = "계산값 " + fmt(hole) + "mm · 관통홀(보통)은 약 " + fmt(d + 1) + "mm";
+    // 대략적인 실행지름: d - 1.08253 * p
+    outMinor.textContent = fmt(Math.max(0, d - 1.08253 * p));
+  }
+
+  dia.addEventListener("input", calcHole);
+  pitch.addEventListener("input", calcHole);
+
+  build(BOLTS);
+  calcHole();
+})();
+</script>
+</body>
+</html>

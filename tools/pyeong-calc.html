@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평수 계산기 · 제곱미터(㎡) 변환 - 생활 계산소</title>
+<meta name="description" content="평과 제곱미터(㎡), 헤베를 즉시 변환합니다. 1평은 3.305785㎡. 아파트 전용면적 59·74·84㎡와 24·34평형을 바로 비교하고 가로·세로 길이로 면적도 계산하세요.">
+<meta name="keywords" content="평수 계산기, 제곱미터 변환, 평 계산, 84제곱미터 평수, 헤베, 전용면적, 공급면적">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/tools/pyeong-calc.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="평수 계산기 · 제곱미터(㎡) 변환">
+<meta property="og:description" content="평과 ㎡를 양방향으로 즉시 변환하고, 자주 쓰는 아파트 면적을 표로 확인하세요.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/tools/pyeong-calc.html">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span>평수 · 제곱미터 변환기
+    </nav>
+
+    <section class="tool-head">
+      <h1>평수 · 제곱미터 변환기</h1>
+      <p class="lead">
+        평에 넣든 ㎡에 넣든 반대쪽이 바로 바뀝니다. 아파트 매물에서 보는 84㎡가 몇 평인지,
+        34평형이 몇 ㎡인지 한 화면에서 확인하세요. 1평은 3.305785㎡(정확히 400/121㎡)입니다.
+      </p>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="pyeong">
+            <span class="label">평</span>
+            <span class="input-unit">
+              <input type="number" id="pyeong" inputmode="decimal" min="0" step="0.01" value="34" aria-describedby="pyeong-hint">
+              <span class="unit">평</span>
+            </span>
+            <span class="hint" id="pyeong-hint">예: 24, 34, 0.5</span>
+          </label>
+
+          <label class="field" for="m2">
+            <span class="label">제곱미터</span>
+            <span class="input-unit">
+              <input type="number" id="m2" inputmode="decimal" min="0" step="0.01" value="112.4" aria-describedby="m2-hint">
+              <span class="unit">㎡</span>
+            </span>
+            <span class="hint" id="m2-hint">헤베와 같은 단위입니다.</span>
+          </label>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <p class="total-label">변환 결과</p>
+          <p class="total"><span id="out-pyeong">34</span><small>평</small></p>
+          <p class="sub" id="out-line">= 112.4㎡</p>
+        </div>
+      </div>
+
+      <h3>가로 · 세로 길이로 면적 계산</h3>
+      <p class="section-desc">방이나 마당처럼 줄자로 잰 길이가 있을 때 씁니다. 단위는 미터(m)입니다.</p>
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="width">
+            <span class="label">가로</span>
+            <span class="input-unit">
+              <input type="number" id="width" inputmode="decimal" min="0" step="0.01" value="5.2">
+              <span class="unit">m</span>
+            </span>
+          </label>
+          <label class="field" for="height">
+            <span class="label">세로</span>
+            <span class="input-unit">
+              <input type="number" id="height" inputmode="decimal" min="0" step="0.01" value="4.1">
+              <span class="unit">m</span>
+            </span>
+          </label>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="total-label">면적</p>
+          <p class="total"><span id="out-area">21.32</span><small>㎡</small></p>
+          <p class="sub" id="out-area-line">= 6.45평</p>
+          <p class="small" style="margin:12px 0 0">실제 계약 면적은 벽 두께와 공용 부분 포함 여부에 따라 달라집니다. 이 값은 바닥 실측 면적입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>자주 쓰는 면적표</h2>
+      <p class="section-desc">아파트 분양·매물에서 자주 보는 값입니다. 전용면적 기준이며, 공급면적은 여기에 공용면적이 더해져 더 큽니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>제곱미터 → 평 (전용면적 기준)</caption>
+          <thead>
+            <tr><th scope="col">전용면적</th><th scope="col">평</th><th scope="col">보통 부르는 이름</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>39㎡</td><td>11.80평</td><td>원룸형</td></tr>
+            <tr><td>49㎡</td><td>14.82평</td><td>소형</td></tr>
+            <tr><td>59㎡</td><td>17.85평</td><td>24평형대 (공급면적 기준)</td></tr>
+            <tr><td>74㎡</td><td>22.39평</td><td>30평형대</td></tr>
+            <tr><td>84㎡</td><td>25.41평</td><td>34평형 (국민주택 규모)</td></tr>
+            <tr><td>99㎡</td><td>29.95평</td><td>40평형대</td></tr>
+            <tr><td>101㎡</td><td>30.55평</td><td>40평형대</td></tr>
+            <tr><td>114㎡</td><td>34.48평</td><td>45평형대</td></tr>
+            <tr><td>134㎡</td><td>40.54평</td><td>50평형대</td></tr>
+            <tr><td>165㎡</td><td>49.91평</td><td>60평형대</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>평 → 제곱미터</caption>
+          <thead>
+            <tr><th scope="col">평</th><th scope="col">㎡</th><th scope="col">평</th><th scope="col">㎡</th></tr>
+          </thead>
+          <tbody id="pyeong-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>평 계산, 이것만 알면 됩니다</h2>
+      <h3>1평은 몇 제곱미터인가</h3>
+      <p>
+        1평은 정확히 400/121㎡, 소수로는 3.3057851239...㎡입니다. 흔히 3.3㎡로 외우지만
+        실제로는 3.3058에 가깝기 때문에, 넓은 면적에서는 0.3㎡ 남짓의 차이가 쌓입니다.
+        100평을 3.3으로 곱하면 330㎡가 되지만 실제 값은 330.58㎡입니다.
+      </p>
+      <h3>㎡를 평으로 바꾸는 식</h3>
+      <p>
+        ㎡를 3.305785로 나누면 평이 됩니다. 84㎡라면 84 ÷ 3.305785 = 25.41평입니다.
+        반대로 평에 3.305785를 곱하면 ㎡가 됩니다.
+      </p>
+      <h3>왜 84㎡를 34평형이라고 부르나요</h3>
+      <p>
+        분양 현장에서 말하는 &ldquo;34평형&rdquo;은 전용면적이 아니라 <strong>공급면적</strong> 기준입니다.
+        전용면적 84㎡에 계단·복도·엘리베이터 같은 공용면적을 더하면 공급면적이 112㎡ 안팎이 되고,
+        이를 평으로 바꾸면 약 34평이 됩니다. 그래서 전용 84㎡(25.4평)와 34평형은 같은 집을 가리키는
+        서로 다른 표기입니다. 계약서에는 전용면적과 공급면적이 모두 적혀 있으니, 어느 쪽을 보고
+        이야기하는지 확인하는 것이 중요합니다.
+      </p>
+      <h3>전용면적, 공급면적, 계약면적</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">용어</th><th scope="col">뜻</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>전용면적</td><td>세대 안에서 실제로 혼자 쓰는 바닥 면적. 방·거실·주방·화장실이 포함되고 발코니는 확장 여부에 따라 다릅니다.</td></tr>
+            <tr><td>공급면적</td><td>전용면적에 그 세대가 나눠 쓰는 공용면적(계단, 복도, 엘리베이터 등)을 더한 면적. 흔히 말하는 평형의 기준입니다.</td></tr>
+            <tr><td>계약면적</td><td>공급면적에 지하주차장, 관리사무소 같은 기타 공용면적까지 더한 면적. 상가나 오피스텔 계약에서 자주 씁니다.</td></tr>
+            <tr><td>용적률 · 건폐율</td><td>면적이 아니라 대지에 건물을 얼마나 올릴 수 있는지를 나타내는 비율입니다. 평 계산과는 별개입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>계산 결과 소수점은 어떻게 처리하나요?</summary>
+          <div class="answer"><p>이 계산기는 소수점 둘째 자리까지 보여 주고 셋째 자리에서 반올림합니다. 계약이나 견적처럼 정확한 값이 필요할 때는 소수점 넷째 자리까지 계산한 뒤 반올림하세요. 1평의 정확한 값은 3.305785㎡입니다.</p></div>
+        </details>
+        <details>
+          <summary>헤베는 무엇인가요?</summary>
+          <div class="answer"><p>헤베는 일본식 발음으로, 1헤베는 1㎡입니다. 도배·장판·타일 견적에서 &ldquo;헤베당 얼마&rdquo;라고 할 때 쓰는 단위가 ㎡와 같습니다. 다만 시공 면적은 벽면적이나 바닥면적을 따로 재기 때문에, 방 바닥 평수와 도배 면적은 다릅니다.</p></div>
+        </details>
+        <details>
+          <summary>3.3으로 곱하면 안 되나요?</summary>
+          <div class="answer"><p>간단히 어림할 때는 3.3을 쓰기도 하지만 오차가 생깁니다. 24평을 3.3으로 계산하면 79.2㎡이고 실제 값은 79.34㎡입니다. 30평 이상에서는 0.17㎡ 이상 차이가 나므로, 계약이나 가구 배치처럼 정확도가 필요한 경우에는 3.305785를 쓰세요.</p></div>
+        </details>
+        <details>
+          <summary>전용 59㎡는 24평인가요, 18평인가요?</summary>
+          <div class="answer"><p>전용 59㎡는 17.85평이고, 공급면적이 약 79㎡라면 24평형대가 됩니다. 매물에 표시된 평형이 전용 기준인지 공급 기준인지 확인하지 않으면 실제 집 크기를 잘못 가늠하게 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>발코니 확장하면 면적이 늘어나나요?</summary>
+          <div class="answer"><p>확장한 발코니는 전용면적에 산입되는 경우가 많아 실사용 면적이 늘어납니다. 다만 등기부나 건축물대장의 면적이 바로 바뀌지는 않고, 확장 여부는 매물 표기에서 따로 적습니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>자료 기준</h2>
+      <ul>
+        <li>1평 = 400/121㎡ = 3.3057851239...㎡ (한국 표준 면적 환산).</li>
+        <li>표의 &ldquo;보통 부르는 이름&rdquo;은 분양 현장의 관행적 표기로, 단지마다 공용면적비율이 달라 정확한 평형은 다를 수 있습니다.</li>
+      </ul>
+      <p class="small">마지막 확인: 2026년 12월 4일</p>
+
+      <h3>다른 계산기</h3>
+      <div class="related">
+        <a href="/tools/electricity-bill.html">주택용 전기요금 계산기</a>
+        <a href="/tools/bolt-drill.html">볼트 · 드릴 규격표</a>
+        <a href="/">전체 도구 보기</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <p><strong>생활 계산소</strong> · 운영자 김경민</p>
+      <p>문의: <a href="mailto:smartkimgm@gmail.com">smartkimgm@gmail.com</a></p>
+      <p class="small">계산 결과는 참고용이며, 실제 청구 금액과 규격은 공급 기관 및 제조사 자료를 따릅니다.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="/">홈</a>
+      <a href="/tools/electricity-bill.html">전기요금</a>
+      <a href="/tools/pyeong-calc.html">평수 변환</a>
+      <a href="/tools/bolt-drill.html">볼트 규격</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var PYEONG = 3.3057851239669422; // 400/121
+  var won = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
+
+  var pyeong = document.getElementById("pyeong");
+  var m2 = document.getElementById("m2");
+  var outPyeong = document.getElementById("out-pyeong");
+  var outLine = document.getElementById("out-line");
+
+  function fmt(v) {
+    if (!isFinite(v) || v < 0) return "-";
+    var s = v.toFixed(2);
+    return s.replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
+  }
+
+  function syncFrom(source) {
+    if (source === "pyeong") {
+      var p = parseFloat(pyeong.value);
+      if (!isFinite(p) || p < 0) { outPyeong.textContent = "-"; outLine.textContent = ""; return; }
+      var area = p * PYEONG;
+      m2.value = Number(area.toFixed(2));
+      outPyeong.textContent = fmt(p);
+      outLine.textContent = "= " + fmt(area) + "㎡";
+    } else {
+      var a = parseFloat(m2.value);
+      if (!isFinite(a) || a < 0) { outPyeong.textContent = "-"; outLine.textContent = ""; return; }
+      var pv = a / PYEONG;
+      pyeong.value = Number(pv.toFixed(2));
+      outPyeong.textContent = fmt(pv);
+      outLine.textContent = "= " + fmt(a) + "㎡";
+    }
+  }
+
+  pyeong.addEventListener("input", function () { syncFrom("pyeong"); });
+  m2.addEventListener("input", function () { syncFrom("m2"); });
+
+  var width = document.getElementById("width");
+  var height = document.getElementById("height");
+  var outArea = document.getElementById("out-area");
+  var outAreaLine = document.getElementById("out-area-line");
+
+  function areaCalc() {
+    var w = parseFloat(width.value);
+    var h = parseFloat(height.value);
+    if (!isFinite(w) || !isFinite(h) || w <= 0 || h <= 0) {
+      outArea.textContent = "-";
+      outAreaLine.textContent = "";
+      return;
+    }
+    var a = w * h;
+    outArea.textContent = fmt(a);
+    outAreaLine.textContent = "= " + fmt(a / PYEONG) + "평";
+  }
+
+  width.addEventListener("input", areaCalc);
+  height.addEventListener("input", areaCalc);
+
+  // 평 → ㎡ 표 (1~10, 12~50)
+  var rows = [];
+  var list = [1, 2, 3, 5, 8, 10, 12, 15, 18, 20, 22, 24, 25, 28, 30, 32, 34, 35, 40, 45, 50];
+  var body = document.getElementById("pyeong-table");
+  var cells = [];
+  list.forEach(function (p) {
+    cells.push("<td>" + p + "평</td><td>" + fmt(p * PYEONG) + "㎡</td>");
+  });
+  for (var i = 0; i < cells.length; i += 2) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = cells[i] + (cells[i + 1] || "<td></td><td></td>");
+    body.appendChild(tr);
+  }
+
+  areaCalc();
+  syncFrom("pyeong");
+})();
+</script>
+</body>
+</html>
