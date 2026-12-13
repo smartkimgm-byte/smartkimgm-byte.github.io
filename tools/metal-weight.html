@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금속·소재 중량 계산기 - 철판·환봉·각관·파이프 무게 및 자재비 - 생활 계산소</title>
+<meta name="description" content="철판, 환봉, 각관, 원형파이프, 육각봉, 원형판의 치수를 넣으면 단중과 총중량(kg), kg당 예상 자재비를 바로 계산합니다. SS400(7.85), SUS304(7.93), 알루미늄(2.70), 황동, 구리 비중 지원.">
+<meta name="keywords" content="금속 중량 계산기, 철판 무게 계산, 스텐 비중, SUS304 중량, 각관 단중, 환봉 무게 계산기, 알루미늄 비중, 자재비 계산">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/tools/metal-weight.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="금속·소재 중량 계산기 - 철판·환봉·각관·파이프">
+<meta property="og:description" content="재질별 비중과 치수를 넣어 1개 중량, 총중량, 예상 자재비를 계산합니다.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/tools/metal-weight.html">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/#board">정보판</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span>금속 · 소재 중량 계산기
+    </nav>
+
+    <section class="tool-head">
+      <h1>금속 · 소재 중량 계산기</h1>
+      <p class="lead">
+        철판, 환봉, 각관, 원형파이프, 육각봉의 치수와 재질을 넣으면 1개 중량과 총중량(kg),
+        kg당 단가를 기준으로 예상 자재비까지 계산합니다.
+      </p>
+      <p class="meta-line">기준: 일반 금속 표준 비중(SS400 7.85 · SUS304 7.93 · AL6061 2.70 g/cm³) · 2026년 12월 14일 확인</p>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="shape">
+            <span class="label">형상</span>
+            <select id="shape">
+              <option value="plate" selected>사각판 · 평철</option>
+              <option value="round">환봉 · 원봉</option>
+              <option value="square-tube">각관 · 사각파이프</option>
+              <option value="round-tube">원형파이프 · 강관</option>
+              <option value="hex">육각봉</option>
+              <option value="disc">원형판</option>
+            </select>
+            <span class="hint">모양에 따라 아래 치수 입력칸이 바뀝니다.</span>
+          </label>
+          <label class="field" for="material">
+            <span class="label">재질</span>
+            <select id="material">
+              <option value="7.85" selected>일반강 · 탄소강 (SS400 · S45C · 7.85)</option>
+              <option value="7.93">스테인리스 (SUS304 · 7.93)</option>
+              <option value="7.98">스테인리스 (SUS316 · 316L · 7.98)</option>
+              <option value="7.70">스테인리스 (SUS430 · 7.70)</option>
+              <option value="2.70">알루미늄 (AL6061 · 6063 · 2.70)</option>
+              <option value="2.68">알루미늄 판재 (A5052 · 2.68)</option>
+              <option value="8.50">황동 · 신주 (C3604 · 8.50)</option>
+              <option value="8.96">구리 · 동 (C1100 · 8.96)</option>
+              <option value="4.51">순티타늄 (4.51)</option>
+              <option value="custom">직접 입력</option>
+            </select>
+            <span class="hint">괄호 안 숫자가 비중(g/cm³)입니다.</span>
+          </label>
+        </div>
+
+        <div class="field-row" id="dim-row">
+          <label class="field" for="dim-a" id="wrap-a">
+            <span class="label" id="label-a">두께 (T)</span>
+            <span class="input-unit">
+              <input type="number" id="dim-a" inputmode="decimal" min="0" step="0.1" value="3">
+              <span class="unit">mm</span>
+            </span>
+          </label>
+          <label class="field" for="dim-b" id="wrap-b">
+            <span class="label" id="label-b">폭 (W)</span>
+            <span class="input-unit">
+              <input type="number" id="dim-b" inputmode="decimal" min="0" step="1" value="1000">
+              <span class="unit">mm</span>
+            </span>
+          </label>
+          <label class="field" for="dim-c" id="wrap-c">
+            <span class="label" id="label-c">길이 (L)</span>
+            <span class="input-unit">
+              <input type="number" id="dim-c" inputmode="decimal" min="0" step="1" value="2000">
+              <span class="unit">mm</span>
+            </span>
+          </label>
+          <label class="field" for="dim-d" id="wrap-d" hidden>
+            <span class="label" id="label-d">길이 (L)</span>
+            <span class="input-unit">
+              <input type="number" id="dim-d" inputmode="decimal" min="0" step="1" value="6000">
+              <span class="unit">mm</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="density" id="wrap-density">
+            <span class="label">적용 비중</span>
+            <span class="input-unit">
+              <input type="number" id="density" inputmode="decimal" min="0.1" max="25" step="0.01" value="7.85" readonly>
+              <span class="unit">g/cm³</span>
+            </span>
+            <span class="hint" id="density-hint">재질을 '직접 입력'으로 바꾸면 수정할 수 있습니다.</span>
+          </label>
+          <label class="field" for="qty">
+            <span class="label">수량</span>
+            <span class="input-unit">
+              <input type="number" id="qty" inputmode="numeric" min="1" step="1" value="1">
+              <span class="unit">개</span>
+            </span>
+          </label>
+          <label class="field" for="price">
+            <span class="label">kg당 단가 (선택)</span>
+            <span class="input-unit">
+              <input type="number" id="price" inputmode="numeric" min="0" step="100" value="0">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">0이면 무게만 계산합니다.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="label">총 중량 (이론 중량)</div>
+        <div class="big" id="out-total">47.10 kg</div>
+        <div class="sub" id="out-sub">1개 47.10 kg · 1장 기준 47,100 g</div>
+        <div class="kv">
+          <div class="kv-item">
+            <div class="k">1개 중량</div>
+            <div class="v" id="out-unit">47.10 kg</div>
+          </div>
+          <div class="kv-item">
+            <div class="k" id="rate-label">1㎡당 중량</div>
+            <div class="v" id="out-rate">23.55 kg/㎡</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">체적 (총합)</div>
+            <div class="v" id="out-volume">6,000.0 cm³</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">예상 자재비</div>
+            <div class="v" id="out-cost">단가 미입력</div>
+          </div>
+        </div>
+      </div>
+      <p class="table-note" id="warn-note" hidden></p>
+    </section>
+
+    <section>
+      <h2>재질별 비중(밀도) 비교표</h2>
+      <p class="section-desc">같은 크기라도 재질에 따라 무게가 크게 달라집니다. 알루미늄은 일반 철의 약 3분의 1 무게입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>자주 쓰는 금속의 표준 비중과 10T 1m×1m 판재 중량</caption>
+          <thead>
+            <tr>
+              <th scope="col">재질</th>
+              <th scope="col" class="num">비중 (g/cm³)</th>
+              <th scope="col" class="num">철 대비 비율</th>
+              <th scope="col" class="num">10T 1000×1000 중량</th>
+              <th scope="col">주된 쓰임</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>알루미늄 A5052</td><td class="num">2.68</td><td class="num">0.34배</td><td class="num">26.80 kg</td><td>판금 케이스·경량 프레임</td></tr>
+            <tr><td>알루미늄 AL6061·6063</td><td class="num">2.70</td><td class="num">0.34배</td><td class="num">27.00 kg</td><td>기계 가공·프로파일</td></tr>
+            <tr><td>순티타늄</td><td class="num">4.51</td><td class="num">0.57배</td><td class="num">45.10 kg</td><td>내식·고비강도 부품</td></tr>
+            <tr><td>스테인리스 SUS430</td><td class="num">7.70</td><td class="num">0.98배</td><td class="num">77.00 kg</td><td>주방·가전(자석 붙음)</td></tr>
+            <tr><td>탄소강 SS400·S45C</td><td class="num">7.85</td><td class="num">1.00배</td><td class="num">78.50 kg</td><td>일반 철골·기계 구조물</td></tr>
+            <tr><td>스테인리스 SUS304</td><td class="num">7.93</td><td class="num">1.01배</td><td class="num">79.30 kg</td><td>식품·배관·용접 범용</td></tr>
+            <tr><td>스테인리스 SUS316</td><td class="num">7.98</td><td class="num">1.02배</td><td class="num">79.80 kg</td><td>해양·화학 내식 배관</td></tr>
+            <tr><td>황동(신주) C3604</td><td class="num">8.50</td><td class="num">1.08배</td><td class="num">85.00 kg</td><td>밸브·부싱·가공 부품</td></tr>
+            <tr><td>구리(동) C1100</td><td class="num">8.96</td><td class="num">1.14배</td><td class="num">89.60 kg</td><td>부스바·전극·방열판</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>유통 철판 규격별 참고 중량</h2>
+      <p class="section-desc">일반 탄소강(비중 7.85) 기준 이론 중량입니다. 실제 유통 시 4×8은 1219×2438mm 또는 1220×2440mm로 불립니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>두께별 철판 1장 중량 (단위: kg, SS400 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">두께</th>
+              <th scope="col" class="num">1000×2000 (m판)</th>
+              <th scope="col" class="num">1219×2438 (4×8)</th>
+              <th scope="col" class="num">1524×3048 (5×10)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1.0 T</td><td class="num">15.70 kg</td><td class="num">23.33 kg</td><td class="num">36.46 kg</td></tr>
+            <tr><td>1.6 T</td><td class="num">25.12 kg</td><td class="num">37.33 kg</td><td class="num">58.34 kg</td></tr>
+            <tr><td>2.0 T</td><td class="num">31.40 kg</td><td class="num">46.66 kg</td><td class="num">72.93 kg</td></tr>
+            <tr><td>3.0 T</td><td class="num">47.10 kg</td><td class="num">69.99 kg</td><td class="num">109.39 kg</td></tr>
+            <tr><td>4.5 T</td><td class="num">70.65 kg</td><td class="num">104.98 kg</td><td class="num">164.09 kg</td></tr>
+            <tr><td>6.0 T</td><td class="num">94.20 kg</td><td class="num">139.98 kg</td><td class="num">218.79 kg</td></tr>
+            <tr><td>9.0 T</td><td class="num">141.30 kg</td><td class="num">209.97 kg</td><td class="num">328.18 kg</td></tr>
+            <tr><td>12.0 T</td><td class="num">188.40 kg</td><td class="num">279.95 kg</td><td class="num">437.57 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>형상별 계산식</h2>
+      <p class="section-desc">모든 치수는 밀리미터(mm)로 입력받아 체적(cm³)으로 바꾼 뒤 비중(g/cm³)을 곱합니다. 1,000,000 mm³ = 1,000 cm³입니다.</p>
+      <ul>
+        <li><strong>사각판 · 평철</strong> 두께(T) × 폭(W) × 길이(L) × 비중 ÷ 1,000,000</li>
+        <li><strong>환봉 · 원봉</strong> π × (지름 ÷ 2)² × 길이(L) × 비중 ÷ 1,000,000</li>
+        <li><strong>각관 · 사각파이프</strong> {가로(W) × 세로(H) − (W − 2T) × (H − 2T)} × 길이(L) × 비중 ÷ 1,000,000</li>
+        <li><strong>원형파이프 · 강관</strong> π × {(외경 ÷ 2)² − (외경 ÷ 2 − T)²} × 길이(L) × 비중 ÷ 1,000,000</li>
+        <li><strong>육각봉</strong> (√3 ÷ 2) × 대변폭(S)² × 길이(L) × 비중 ÷ 1,000,000</li>
+        <li><strong>원형판</strong> π × (지름 ÷ 2)² × 두께(T) × 비중 ÷ 1,000,000</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>일반 철(SS400)과 스테인리스(SUS304)는 무게 차이가 큰가요?</summary>
+          <div class="answer"><p>SUS304의 비중은 7.93으로 일반 철(7.85)보다 약 1% 무겁습니다. 작은 부품에서는 거의 차이가 없지만, 1톤 단위로 발주할 때는 약 10kg 차이가 나므로 운반 하중이나 견적 계산 시 구분해서 넣는 편이 정확합니다.</p></div>
+        </details>
+        <details>
+          <summary>실제 계근 무게와 계산기 값이 조금 다른 이유는 무엇인가요?</summary>
+          <div class="answer"><p>계산기는 명목 치수 기준의 이론 중량입니다. 실제 판재나 파이프에는 KS 규격에 따른 두께·외경 허용공차가 있고, 각관은 네 모서리가 둥글게(R) 말려 있어 이론값보다 살짝 가볍거나 무겁게 나옵니다. 용융아연도금강판(GI)처럼 표면에 도금층이 있는 자재는 도금 무게가 더 붙습니다.</p></div>
+        </details>
+        <details>
+          <summary>예상 자재비에 절단비나 부가세도 포함되나요?</summary>
+          <div class="answer"><p>포함되지 않습니다. 입력한 kg당 단가에 총중량만 곱한 순수 원자재 금액입니다. 실제 발주 시에는 레이저·절단 가공비, 로스(스크랩), 화물 운송비, 부가가치세(10%)를 별도로 더해야 합니다.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>자료 기준</h2>
+      <ul>
+        <li>금속별 비중(밀도): KS·JIS·ASTM 공학 표준 대표값(탄소강 7.85, SUS304 7.93, SUS316 7.98, SUS430 7.70, AL6061 2.70, A5052 2.68, 황동 8.50, 구리 8.96, 티타늄 4.51 g/cm³), 2026년 12월 14일 확인.</li>
+        <li>반영하지 않은 것: 제조사별 두께·직경 허용공차, 각관 모서리 라운드(R) 감소분, 아연 등 도금층 중량, 절단 로스 및 가공비, 운반비·부가세.</li>
+        <li>인양 장비(호이스트·크레인) 하중 계산이나 구조 안전 검토에는 반드시 실제 계근 무게와 제조사 밀 시트(재질성적서)를 확인하세요.</li>
+      </ul>
+      <p class="small">마지막 확인: 2026년 12월 14일</p>
+
+      <h3>다른 계산기</h3>
+      <div class="related">
+        <a href="/tools/bolt-drill.html">볼트 · 드릴 규격표</a>
+        <a href="/tools/pyeong-calc.html">평수 · 제곱미터 변환기</a>
+        <a href="/tools/vat-margin.html">부가세 · 마진 계산기</a>
+        <a href="/">전체 도구 보기</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <p><strong>생활 계산소</strong> · 운영자 김경민</p>
+      <p>문의: <a href="mailto:smartkimgm@gmail.com">smartkimgm@gmail.com</a></p>
+      <p class="small">계산 결과는 이론 중량 참고용이며, 실제 거래 중량은 제조사 규격 및 계근 결과를 따릅니다.</p>
+    </div>
+    <nav class="footer-links" aria-label="바닥글 메뉴">
+      <a href="/">홈</a>
+      <a href="/data/schedule-board.html">생활 일정판</a>
+      <a href="/data/yangsan-courses.html">양산 강좌</a>
+      <a href="/tools/salary-calc.html">실수령액</a>
+      <a href="/tools/loan-repayment.html">대출 상환</a>
+      <a href="/tools/vat-margin.html">부가세·마진</a>
+      <a href="/tools/image-resize.html">이미지 변환</a>
+      <a href="/tools/electricity-bill.html">전기요금</a>
+      <a href="/tools/pyeong-calc.html">평수 변환</a>
+      <a href="/tools/bolt-drill.html">볼트 규격</a>
+      <a href="/tools/metal-weight.html">금속 중량</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var fmt2 = new Intl.NumberFormat("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var fmt1 = new Intl.NumberFormat("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var won = new Intl.NumberFormat("ko-KR");
+
+  var el = {
+    shape: document.getElementById("shape"),
+    material: document.getElementById("material"),
+    density: document.getElementById("density"),
+    densityHint: document.getElementById("density-hint"),
+    qty: document.getElementById("qty"),
+    price: document.getElementById("price"),
+    wrapA: document.getElementById("wrap-a"),
+    wrapB: document.getElementById("wrap-b"),
+    wrapC: document.getElementById("wrap-c"),
+    wrapD: document.getElementById("wrap-d"),
+    labelA: document.getElementById("label-a"),
+    labelB: document.getElementById("label-b"),
+    labelC: document.getElementById("label-c"),
+    labelD: document.getElementById("label-d"),
+    a: document.getElementById("dim-a"),
+    b: document.getElementById("dim-b"),
+    c: document.getElementById("dim-c"),
+    d: document.getElementById("dim-d"),
+    total: document.getElementById("out-total"),
+    sub: document.getElementById("out-sub"),
+    unit: document.getElementById("out-unit"),
+    rateLabel: document.getElementById("rate-label"),
+    rate: document.getElementById("out-rate"),
+    volume: document.getElementById("out-volume"),
+    cost: document.getElementById("out-cost"),
+    warn: document.getElementById("warn-note")
+  };
+
+  var shapeConfig = {
+    "plate": {
+      fields: [
+        { label: "두께 (T)", val: 3, step: "0.1" },
+        { label: "폭 (W)", val: 1000, step: "1" },
+        { label: "길이 (L)", val: 2000, step: "1" }
+      ],
+      rateLabel: "1㎡당 중량"
+    },
+    "round": {
+      fields: [
+        { label: "지름 (D)", val: 20, step: "0.1" },
+        { label: "길이 (L)", val: 6000, step: "1" }
+      ],
+      rateLabel: "1m당 중량"
+    },
+    "square-tube": {
+      fields: [
+        { label: "가로 (W)", val: 50, step: "1" },
+        { label: "세로 (H)", val: 50, step: "1" },
+        { label: "두께 (T)", val: 2.3, step: "0.1" },
+        { label: "길이 (L)", val: 6000, step: "1" }
+      ],
+      rateLabel: "1m당 중량"
+    },
+    "round-tube": {
+      fields: [
+        { label: "외경 (D)", val: 48.6, step: "0.1" },
+        { label: "두께 (T)", val: 2.3, step: "0.1" },
+        { label: "길이 (L)", val: 6000, step: "1" }
+      ],
+      rateLabel: "1m당 중량"
+    },
+    "hex": {
+      fields: [
+        { label: "대변폭 (S)", val: 19, step: "0.1" },
+        { label: "길이 (L)", val: 3000, step: "1" }
+      ],
+      rateLabel: "1m당 중량"
+    },
+    "disc": {
+      fields: [
+        { label: "지름 (D)", val: 300, step: "1" },
+        { label: "두께 (T)", val: 10, step: "0.1" }
+      ],
+      rateLabel: "1㎡당 중량"
+    }
+  };
+
+  function applyShape() {
+    var cfg = shapeConfig[el.shape.value];
+    var wraps = [el.wrapA, el.wrapB, el.wrapC, el.wrapD];
+    var labels = [el.labelA, el.labelB, el.labelC, el.labelD];
+    var inputs = [el.a, el.b, el.c, el.d];
+    for (var i = 0; i < 4; i++) {
+      if (i < cfg.fields.length) {
+        wraps[i].hidden = false;
+        labels[i].textContent = cfg.fields[i].label;
+        inputs[i].value = cfg.fields[i].val;
+        inputs[i].step = cfg.fields[i].step;
+      } else {
+        wraps[i].hidden = true;
+      }
+    }
+    el.rateLabel.textContent = cfg.rateLabel;
+    calc();
+  }
+
+  function applyMaterial() {
+    if (el.material.value === "custom") {
+      el.density.readOnly = false;
+      el.densityHint.textContent = "원하는 비중(g/cm³)을 직접 입력하세요.";
+    } else {
+      el.density.readOnly = true;
+      el.density.value = el.material.value;
+      el.densityHint.textContent = "재질을 '직접 입력'으로 바꾸면 수정할 수 있습니다.";
+    }
+    calc();
+  }
+
+  function calc() {
+    var shape = el.shape.value;
+    var a = Math.max(0, parseFloat(el.a.value) || 0);
+    var b = Math.max(0, parseFloat(el.b.value) || 0);
+    var c = Math.max(0, parseFloat(el.c.value) || 0);
+    var d = Math.max(0, parseFloat(el.d.value) || 0);
+    var rho = Math.max(0, parseFloat(el.density.value) || 0);
+    var qty = Math.max(1, Math.floor(parseFloat(el.qty.value) || 1));
+    var price = Math.max(0, parseFloat(el.price.value) || 0);
+
+    var areaMm2 = 0;
+    var lenMm = 0;
+    var warnMsg = "";
+    var rateText = "-";
+
+    if (shape === "plate") {
+      areaMm2 = a * b;
+      lenMm = c;
+      rateText = fmt2.format(a * rho) + " kg/㎡";
+    } else if (shape === "round") {
+      var r = a / 2;
+      areaMm2 = Math.PI * r * r;
+      lenMm = b;
+      rateText = fmt2.format((areaMm2 * 1000 * rho) / 1000000) + " kg/m";
+    } else if (shape === "square-tube") {
+      if (2 * c >= a || 2 * c >= b) {
+        warnMsg = "두께(T)의 2배가 가로(W)나 세로(H)보다 크거나 같아 속이 비지 않는 형상입니다.";
+      } else {
+        areaMm2 = (a * b) - ((a - 2 * c) * (b - 2 * c));
+      }
+      lenMm = d;
+      rateText = fmt2.format((areaMm2 * 1000 * rho) / 1000000) + " kg/m";
+    } else if (shape === "round-tube") {
+      if (2 * b >= a) {
+        warnMsg = "두께(T)의 2배가 외경(D)보다 크거나 같아 파이프로 계산할 수 없습니다.";
+      } else {
+        var rOut = a / 2;
+        var rIn = rOut - b;
+        areaMm2 = Math.PI * (rOut * rOut - rIn * rIn);
+      }
+      lenMm = c;
+      rateText = fmt2.format((areaMm2 * 1000 * rho) / 1000000) + " kg/m";
+    } else if (shape === "hex") {
+      areaMm2 = (Math.sqrt(3) / 2) * a * a;
+      lenMm = b;
+      rateText = fmt2.format((areaMm2 * 1000 * rho) / 1000000) + " kg/m";
+    } else if (shape === "disc") {
+      var rd = a / 2;
+      areaMm2 = Math.PI * rd * rd;
+      lenMm = b;
+      rateText = fmt2.format(b * rho) + " kg/㎡";
+    }
+
+    if (warnMsg) {
+      el.warn.textContent = warnMsg;
+      el.warn.hidden = false;
+    } else {
+      el.warn.hidden = true;
+    }
+
+    var volCm3One = (areaMm2 * lenMm) / 1000;
+    var kgOne = (volCm3One * rho) / 1000;
+    var kgTotal = kgOne * qty;
+    var volCm3Total = volCm3One * qty;
+
+    el.total.textContent = fmt2.format(kgTotal) + " kg";
+    var tonText = kgTotal >= 1000 ? " (" + fmt2.format(kgTotal / 1000) + " t)" : "";
+    el.sub.textContent = "1개 " + fmt2.format(kgOne) + " kg · 총 " + won.format(Math.round(kgTotal * 1000)) + " g" + tonText;
+    el.unit.textContent = fmt2.format(kgOne) + " kg";
+    el.rate.textContent = rateText;
+    el.volume.textContent = fmt1.format(volCm3Total) + " cm³";
+    el.cost.textContent = price > 0 ? won.format(Math.round(kgTotal * price)) + "원" : "단가 미입력";
+  }
+
+  el.shape.addEventListener("change", applyShape);
+  el.material.addEventListener("change", applyMaterial);
+  [el.a, el.b, el.c, el.d, el.density, el.qty, el.price].forEach(function (input) {
+    input.addEventListener("input", calc);
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
