@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 미사용 연차수당 · 법정 연차일수 계산기 - 통상임금 209시간 기준 - 생활 계산소</title>
+<meta name="description" content="2026년 최저임금(시급 10,320원)과 근로기준법 제60조를 반영해 월 통상임금 기준 통상시급, 1일 통상임금, 미사용 연차수당(세전)과 근속기간별 법정 연차 발생 일수를 계산합니다.">
+<meta name="keywords" content="연차수당 계산기, 미사용 연차수당, 2026 연차수당, 통상임금 209시간, 법정 연차일수, 1년 미만 연차, 퇴사 연차수당">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/tools/annual-leave.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026년 미사용 연차수당 · 법정 연차일수 계산기">
+<meta property="og:description" content="월 통상임금과 잔여 연차일수를 넣으면 1일 통상임금과 세전 연차수당, 근속기간별 법정 연차를 바로 계산합니다.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/tools/annual-leave.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GY7LCYFGV1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GY7LCYFGV1');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/#board">정보판</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span>2026년 미사용 연차수당 · 법정 연차일수 계산기
+    </nav>
+
+    <section class="tool-head">
+      <h1>2026년 미사용 연차수당 · 법정 연차일수 계산기</h1>
+      <p class="lead">
+        월 통상임금과 미사용 연차일수를 넣으면 통상시급, 1일 통상임금, 세전 연차수당을 바로 계산합니다.
+        근속기간별 법정 연차 발생 일수도 함께 확인할 수 있습니다.
+      </p>
+      <p class="meta-line">기준: 근로기준법 제60조 · 고용노동부 고시 제2025-47호(2026년 최저임금 10,320원) · 2026년 12월 21일 확인</p>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="monthly-ordinary">
+            <span class="label">월 통상임금 총액 (세전)</span>
+            <span class="input-unit">
+              <input type="number" id="monthly-ordinary" inputmode="numeric" min="0" step="10000" value="3000000">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">기본급 + 매월 정기적·일률적으로 지급되는 고정수당 합계(연장·야간수당, 실적 성과급 제외).</span>
+          </label>
+
+          <label class="field" for="unused-days">
+            <span class="label">미사용 연차일수</span>
+            <span class="input-unit">
+              <input type="number" id="unused-days" inputmode="decimal" min="0" max="60" step="0.5" value="5">
+              <span class="unit">일</span>
+            </span>
+            <span class="hint">반차는 0.5일 단위로 입력할 수 있습니다.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="weekly-hours">
+            <span class="label">1주 소정근로시간</span>
+            <span class="input-unit">
+              <input type="number" id="weekly-hours" inputmode="numeric" min="15" max="40" step="1" value="40">
+              <span class="unit">시간</span>
+            </span>
+            <span class="hint">주 40시간 전일제 기준 월 산정시간은 유급 주휴 8시간을 더해 209시간입니다.</span>
+          </label>
+
+          <label class="field" for="daily-hours">
+            <span class="label">1일 소정근로시간</span>
+            <span class="input-unit">
+              <input type="number" id="daily-hours" inputmode="decimal" min="1" max="8" step="0.5" value="8">
+              <span class="unit">시간</span>
+            </span>
+            <span class="hint">통상 8시간(단시간 근로자는 실제 1일 소정근로시간)을 입력합니다.</span>
+          </label>
+
+          <label class="field" for="service-years">
+            <span class="label">근속연수 (법정 연차 참고용)</span>
+            <select id="service-years">
+              <option value="0">1년 미만 (1개월 개근 시 1일, 최대 11일)</option>
+              <option value="1">만 1년 ~ 2년</option>
+              <option value="3" selected>만 3년 ~ 4년</option>
+              <option value="5">만 5년 ~ 6년</option>
+              <option value="7">만 7년 ~ 8년</option>
+              <option value="9">만 9년 ~ 10년</option>
+              <option value="11">만 11년 ~ 12년</option>
+              <option value="13">만 13년 ~ 14년</option>
+              <option value="15">만 15년 ~ 16년</option>
+              <option value="17">만 17년 ~ 18년</option>
+              <option value="19">만 19년 ~ 20년</option>
+              <option value="21">만 21년 이상 (상한 25일)</option>
+            </select>
+            <span class="hint">입사일 기준 직전 1년간 80% 이상 출근 시 발생하는 연간 연차입니다.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="label">예상 미사용 연차수당 (세전)</div>
+        <div class="big" id="out-allowance">574,163원</div>
+        <div class="sub" id="out-sub">1일 통상임금 114,833원 × 5일 · 통상시급 14,354원 (월 209시간 기준)</div>
+        <div class="kv">
+          <div class="kv-item">
+            <div class="k">통상시급</div>
+            <div class="v" id="out-hourly">14,354원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">1일 통상임금</div>
+            <div class="v" id="out-daily">114,833원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">월 산정 기준시간</div>
+            <div class="v" id="out-month-hours">209시간</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">선택 근속 법정 연차</div>
+            <div class="v" id="out-legal-days">16일</div>
+          </div>
+        </div>
+      </div>
+      <p class="table-note" id="warn-note" hidden></p>
+    </section>
+
+    <section>
+      <h2>근속기간별 법정 연차휴가 발생 일수</h2>
+      <p class="section-desc">
+        근로기준법 제60조에 따라 상시 5인 이상 사업장, 4주 평균 1주 소정근로시간 15시간 이상 근로자에게 적용됩니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>근로기준법 제60조 근속기간별 연차휴가 발생 기준</caption>
+          <thead>
+            <tr>
+              <th scope="col">근속 기간</th>
+              <th scope="col">발생 기준 (입사일 기준)</th>
+              <th scope="col" class="num">발생 연차</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1년 미만</td><td>1개월 개근 시 1일씩 발생 (최초 1년간)</td><td class="num">최대 11일</td></tr>
+            <tr><td>만 1년 ~ 2년</td><td>전년도 80% 이상 출근 시 1년 만근 다음 날 발생</td><td class="num">15일</td></tr>
+            <tr><td>만 3년 ~ 4년</td><td>최초 1년 초과 매 2년마다 1일 가산</td><td class="num">16일</td></tr>
+            <tr><td>만 5년 ~ 6년</td><td>매 2년마다 1일 추가 가산</td><td class="num">17일</td></tr>
+            <tr><td>만 7년 ~ 8년</td><td>매 2년마다 1일 추가 가산</td><td class="num">18일</td></tr>
+            <tr><td>만 9년 ~ 10년</td><td>매 2년마다 1일 추가 가산</td><td class="num">19일</td></tr>
+            <tr><td>만 15년 ~ 16년</td><td>매 2년마다 1일 추가 가산</td><td class="num">22일</td></tr>
+            <tr><td>만 21년 이상</td><td>법정 상한 도달 (최대 25일 한도)</td><td class="num">25일</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>월 통상임금별 예상 연차수당 참고표</h2>
+      <p class="section-desc">주 40시간·1일 8시간(월 209시간) 기준, 세전 금액입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>월 통상임금 구간별 1일 통상임금 및 미사용 연차수당 예시 (단위: 원)</caption>
+          <thead>
+            <tr>
+              <th scope="col">월 통상임금</th>
+              <th scope="col" class="num">통상시급</th>
+              <th scope="col" class="num">1일 통상임금</th>
+              <th scope="col" class="num">5일분</th>
+              <th scope="col" class="num">15일분</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2,156,880원 (2026 최저임금)</td><td class="num">10,320원</td><td class="num">82,560원</td><td class="num">412,800원</td><td class="num">1,238,400원</td></tr>
+            <tr><td>2,500,000원</td><td class="num">11,962원</td><td class="num">95,694원</td><td class="num">478,469원</td><td class="num">1,435,407원</td></tr>
+            <tr><td>3,000,000원</td><td class="num">14,354원</td><td class="num">114,833원</td><td class="num">574,163원</td><td class="num">1,722,488원</td></tr>
+            <tr><td>4,000,000원</td><td class="num">19,139원</td><td class="num">153,110원</td><td class="num">765,550원</td><td class="num">2,296,651원</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>계산 방식과 자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>회사가 연차사용촉진 제도를 시행했는데 남은 연차수당을 받을 수 있나요?</summary>
+          <div class="answer"><p>근로기준법 제61조에 따라 회사가 연차 만료 6개월 전 서면 촉구 및 2개월 전 사용 시기 지정 통보 등 법정 절차를 적법하게 모두 이행했다면, 근로자가 쓰지 않아 소멸한 연차에 대해서는 수당 지급 의무가 면제됩니다. 1년 미만 월차도 만료 3개월 전·1개월 전 촉진 절차가 따로 정해져 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>입사 후 딱 1년(365일)만 채우고 퇴사하면 연차가 몇 개 생기나요?</summary>
+          <div class="answer"><p>대법원 판례(2021다227100) 및 고용노동부 행정해석(임금근로시간과-2861)에 따라, 1년간 80% 이상 출근해 발생하는 15일 연차는 1년 근로를 마친 다음 날(366일째) 근로관계가 유지되어야 발생합니다. 365일 근무 후 당일 퇴직하면 1년 미만 기간에 매월 개근으로 발생한 최대 11일분만 정산 대상이 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>연차수당에서도 세금과 4대보험료를 떼나요?</summary>
+          <div class="answer"><p>네, 미사용 연차수당은 근로소득에 해당하므로 지급받는 달의 급여와 합산해 근로소득세(지방소득세 포함)와 4대보험료가 원천징수됩니다.</p></div>
+        </details>
+        <details>
+          <summary>퇴사할 때 남은 연차수당은 언제까지 받아야 하나요?</summary>
+          <div class="answer"><p>근로기준법 제36조에 따라 퇴직일로부터 14일 이내에 급여·퇴직금과 함께 정산 지급되어야 하며(당사자 합의로 연장 가능), 임금채권 소멸시효는 청구권 발생일로부터 3년입니다(근로기준법 제49조).</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>자료 기준</h2>
+      <ul>
+        <li>2026년 최저임금: 고용노동부 고시 제2025-47호, 시간급 10,320원 · 월 환산액 2,156,880원(209시간 기준, 적용 기간 2026.1.1.~2026.12.31.).</li>
+        <li>연차 발생 기준: 근로기준법 제60조(1년 미만 월 1일, 1년 이상 80% 출근 시 15일, 3년 이상 매 2년마다 1일 가산·최대 25일) 및 제61조(사용촉진), 제36조(퇴직 후 14일 이내 청산).</li>
+        <li>통상임금 산식: 근로기준법 시행령 제6조에 따라 월 기준시간은 <code>(1주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12</code>를 정수로 반올림해 산출했습니다(주 40시간 기준 209시간). 중간 시급·일급을 절사하지 않고 곱한 뒤 최종 금액을 반올림합니다.</li>
+        <li>반영하지 않은 것: 취업규칙상 평균임금 지급 규정, 회사별 시급 원 단위 절사·올림 규칙 차이, 회계연도 기준 연차 부여 시 퇴사 정산 차이, 연차수당 지급 시 원천징수되는 소득세·4대보험료, 상시 5인 미만 사업장 및 주 15시간 미만 단시간근로자 적용 제외.</li>
+      </ul>
+      <p class="small">마지막 확인: 2026년 12월 21일</p>
+
+      <h3>다른 계산기</h3>
+      <div class="related">
+        <a href="/tools/unemployment-benefit.html">실업급여 · 퇴직금 계산기</a>
+        <a href="/tools/salary-calc.html">월급 실수령액 계산기</a>
+        <a href="/tools/loan-repayment.html">대출 상환 계산기</a>
+        <a href="/">전체 도구 보기</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>생활 계산소 · 운영자 김경민 (<a href="mailto:smartkimgm@gmail.com">smartkimgm@gmail.com</a>)</span>
+    <span><a href="/about.html">사이트 소개</a> · <a href="/privacy.html">개인정보처리방침</a></span>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const MIN_WAGE_2026 = 10320;
+  const $pay = document.getElementById('monthly-ordinary');
+  const $days = document.getElementById('unused-days');
+  const $weekly = document.getElementById('weekly-hours');
+  const $daily = document.getElementById('daily-hours');
+  const $years = document.getElementById('service-years');
+
+  const $outAllowance = document.getElementById('out-allowance');
+  const $outSub = document.getElementById('out-sub');
+  const $outHourly = document.getElementById('out-hourly');
+  const $outDaily = document.getElementById('out-daily');
+  const $outMonthHours = document.getElementById('out-month-hours');
+  const $outLegalDays = document.getElementById('out-legal-days');
+  const $warn = document.getElementById('warn-note');
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+
+  function legalDays(y) {
+    if (y < 1) return '최대 11일';
+    const d = Math.min(25, 15 + Math.floor(Math.max(0, y - 1) / 2));
+    return d + '일';
+  }
+
+  function calc() {
+    const pay = Math.max(0, Number($pay.value) || 0);
+    const unused = Math.max(0, Number($days.value) || 0);
+    const weekly = Math.max(15, Math.min(40, Number($weekly.value) || 40));
+    const dailyH = Math.max(1, Math.min(8, Number($daily.value) || 8));
+    const years = parseInt($years.value, 10) || 0;
+
+    const weeklyPaid = weekly + (weekly / 5);
+    const monthHours = Math.round(weeklyPaid * 365 / 7 / 12);
+    const hourly = monthHours > 0 ? pay / monthHours : 0;
+    const dailyPay = hourly * dailyH;
+    const allowance = dailyPay * unused;
+
+    $outAllowance.textContent = fmt(allowance);
+    $outSub.textContent = '1일 통상임금 ' + fmt(dailyPay) + ' × ' + unused + '일 · 통상시급 ' + fmt(hourly) + ' (월 ' + monthHours + '시간 기준)';
+    $outHourly.textContent = fmt(hourly);
+    $outDaily.textContent = fmt(dailyPay);
+    $outMonthHours.textContent = monthHours + '시간';
+    $outLegalDays.textContent = legalDays(years);
+
+    if (pay > 0 && hourly < MIN_WAGE_2026) {
+      $warn.hidden = false;
+      $warn.textContent = '참고: 계산된 통상시급(' + fmt(hourly) + ')이 2026년 최저임금(10,320원)보다 낮습니다. 고정수당 누락 여부를 확인해 주세요.';
+    } else {
+      $warn.hidden = true;
+      $warn.textContent = '';
+    }
+  }
+
+  [$pay, $days, $weekly, $daily, $years].forEach(function(el) {
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
