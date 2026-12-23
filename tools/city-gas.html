@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도시가스 요금 계산기 - 2026년 루베(㎥) MJ 열량 환산·난방비 계산 - 생활 계산소</title>
+<meta name="description" content="2026년 12월 서울·경기 주택용 도시가스 요금(22.5268원/MJ, 기본요금 1,250원)을 반영해 계량기 사용량(㎥)과 고지서 열량(MJ)을 양방향 환산하고 부가세 포함 예상 난방비를 계산합니다.">
+<meta name="keywords" content="도시가스 요금 계산기, 2026 도시가스 단가, 루베 메가줄 환산, m3 MJ 계산, 난방비 계산기, 서울도시가스 요금표, 보정계수 평균열량">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/tools/city-gas.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="도시가스 요금 계산기 - 2026년 루베(㎥) MJ 열량 환산">
+<meta property="og:description" content="계량기 사용량(㎥)이나 고지서 열량(MJ)을 넣으면 기본요금과 부가세 10%를 포함한 예상 도시가스 요금을 바로 계산합니다.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/tools/city-gas.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GY7LCYFGV1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GY7LCYFGV1');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/#board">정보판</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span>도시가스 요금 계산기 (㎥ ↔ MJ)
+    </nav>
+
+    <section class="tool-head">
+      <h1>도시가스 요금 계산기 (㎥ ↔ MJ)</h1>
+      <p class="lead">
+        계량기 지침으로 구한 사용량(㎥) 또는 고지서에 적힌 사용열량(MJ)을 넣으면
+        열량 환산 결과와 기본요금, 부가세 10%를 포함한 예상 도시가스 요금을 바로 계산합니다.
+      </p>
+      <p class="meta-line">기준: 서울도시가스 주택용 요금표(2026년 12월 1일 시행) · 평균열량 42.681MJ/N㎥(2026년 11월) · 2026년 12월 24일 확인</p>
+    </section>
+
+    <section style="padding-top:24px">
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="preset-region">
+            <span class="label">지역 · 단가 프리셋</span>
+            <select id="preset-region">
+              <option value="seoul" selected>서울 주택용 (22.5268원/MJ · 기본 1,250원)</option>
+              <option value="gyeonggi">경기 서울도시가스 지역 (22.6226원/MJ · 기본 1,250원)</option>
+              <option value="custom">직접 입력 (다른 지역 · 도시가스사)</option>
+            </select>
+            <span class="hint">다른 시·도 공급사는 아래 단가와 기본요금을 고지서 값으로 직접 바꿀 수 있습니다.</span>
+          </label>
+
+          <label class="field" for="input-unit">
+            <span class="label">입력 단위</span>
+            <select id="input-unit">
+              <option value="m3" selected>사용량 (㎥, 계량기 루베)</option>
+              <option value="mj">사용열량 (MJ, 고지서 메가줄)</option>
+            </select>
+            <span class="hint">계량기는 ㎥, 요금 부과는 MJ 단위입니다.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="usage-value">
+            <span class="label" id="usage-label">이번 달 사용량 (㎥)</span>
+            <span class="input-unit">
+              <input type="number" id="usage-value" inputmode="decimal" min="0" step="0.1" value="80">
+              <span class="unit" id="usage-unit-text">㎥</span>
+            </span>
+            <span class="hint" id="usage-hint">이번 달 계량기 숫자에서 지난달 숫자를 뺀 값입니다.</span>
+          </label>
+
+          <label class="field" for="unit-price">
+            <span class="label">요금 단가 (원/MJ, 부가세 별도)</span>
+            <span class="input-unit">
+              <input type="number" id="unit-price" inputmode="decimal" min="0" step="0.0001" value="22.5268">
+              <span class="unit">원/MJ</span>
+            </span>
+            <span class="hint">서울 주택용 취사·난방 동일 단가 기준입니다.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="heating-value">
+            <span class="label">평균열량 (MJ/N㎥)</span>
+            <span class="input-unit">
+              <input type="number" id="heating-value" inputmode="decimal" min="35" max="50" step="0.001" value="42.681">
+              <span class="unit">MJ/N㎥</span>
+            </span>
+            <span class="hint">한국가스공사 열량제도 범위 41.0~44.4MJ/N㎥.</span>
+          </label>
+
+          <label class="field" for="correction-factor">
+            <span class="label">보정계수 (온압보정계수)</span>
+            <span class="input-unit">
+              <input type="number" id="correction-factor" inputmode="decimal" min="0.8" max="1.2" step="0.0001" value="1.0000">
+              <span class="unit">배</span>
+            </span>
+            <span class="hint">고지서에 적힌 보정계수를 넣으면 더 정확합니다.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="base-fee">
+            <span class="label">월 기본요금 (원, 부가세 별도)</span>
+            <span class="input-unit">
+              <input type="number" id="base-fee" inputmode="numeric" min="0" step="10" value="1250">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">서울 주택용 월 1,250원.</span>
+          </label>
+
+          <label class="field" for="replace-fee">
+            <span class="label">계량기 교체비 등 (선택, 부가세 별도)</span>
+            <span class="input-unit">
+              <input type="number" id="replace-fee" inputmode="numeric" min="0" step="100" value="0">
+              <span class="unit">원</span>
+            </span>
+            <span class="hint">해당 사항이 없으면 0원으로 두세요.</span>
+          </label>
+        </div>
+
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="label">예상 청구 금액 (부가세 포함)</div>
+        <div class="big" id="out-total">85,983원</div>
+        <div class="sub" id="out-summary">80.0㎥ × 1.0000 × 42.681 = 3,414.5MJ 환산 기준입니다.</div>
+        <div class="kv">
+          <div class="kv-item">
+            <div class="k">환산 열량 / 부피</div>
+            <div class="v" id="out-converted">3,414.5 MJ</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">사용요금 (열량 × 단가)</div>
+            <div class="v" id="out-usage-fee">76,917원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">기본요금 · 교체비</div>
+            <div class="v" id="out-fixed-fee">1,250원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">공급가액 소계</div>
+            <div class="v" id="out-subtotal">78,167원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">부가가치세 (10%)</div>
+            <div class="v" id="out-vat">7,816원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">1㎥ 환산 체감 단가</div>
+            <div class="v" id="out-per-m3">약 1,075원/㎥</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>사용량별 예상 도시가스 요금표 (서울 주택용)</h2>
+      <p class="section-desc">평균열량 42.681MJ/N㎥, 보정계수 1.0000, 단가 22.5268원/MJ, 기본요금 1,250원, 교체비 0원 기준입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>월 사용량(㎥)별 예상 청구액 (부가세 10% 포함)</caption>
+          <thead>
+            <tr>
+              <th scope="col">월 사용량</th>
+              <th scope="col" class="num">환산 열량</th>
+              <th scope="col" class="num">사용요금</th>
+              <th scope="col" class="num">부가세 전 합계</th>
+              <th scope="col" class="num">부가세 포함</th>
+            </tr>
+          </thead>
+          <tbody id="ref-table-body">
+            <tr><td>10㎥ (취사 위주)</td><td class="num">426.8MJ</td><td class="num">9,615원</td><td class="num">10,865원</td><td class="num">11,951원</td></tr>
+            <tr><td>30㎥</td><td class="num">1,280.4MJ</td><td class="num">28,844원</td><td class="num">30,094원</td><td class="num">33,103원</td></tr>
+            <tr><td>50㎥</td><td class="num">2,134.1MJ</td><td class="num">48,073원</td><td class="num">49,323원</td><td class="num">54,255원</td></tr>
+            <tr><td>80㎥</td><td class="num">3,414.5MJ</td><td class="num">76,917원</td><td class="num">78,167원</td><td class="num">85,983원</td></tr>
+            <tr><td>100㎥</td><td class="num">4,268.1MJ</td><td class="num">96,147원</td><td class="num">97,397원</td><td class="num">107,136원</td></tr>
+            <tr><td>150㎥ (한겨울)</td><td class="num">6,402.2MJ</td><td class="num">144,220원</td><td class="num">145,470원</td><td class="num">160,017원</td></tr>
+            <tr><td>200㎥ (다인 가구)</td><td class="num">8,536.2MJ</td><td class="num">192,293원</td><td class="num">193,543원</td><td class="num">212,897원</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>계량기는 ㎥인데 왜 고지서에는 MJ로 계산하나요?</summary>
+        <p>
+          2012년 7월부터 도시가스 요금제가 부피(㎥) 단위에서 열량(MJ) 단위로 바뀌었습니다.
+          같은 1㎥라도 수입되는 천연가스 성분에 따라 열량이 조금씩 다르기 때문에,
+          실제로 사용한 열량만큼 요금을 매기기 위해 사용량(㎥)에 보정계수와 평균열량을 곱해 MJ로 환산합니다.
+        </p>
+      </details>
+      <details>
+        <summary>보정계수는 어디에서 확인하나요?</summary>
+        <p>
+          기체는 온도와 압력에 따라 부피가 달라집니다. 지방자치단체장이 매년 1회 고시하는 온압보정계수가
+          고지서에 자동으로 적용되므로, 지난 고지서의 '보정계수' 칸에 적힌 숫자를 그대로 입력하시면 됩니다.
+        </p>
+      </details>
+      <details>
+        <summary>계산 결과가 실제 고지서와 몇 백 원 차이 나는 이유는 무엇인가요?</summary>
+        <p>
+          검침 기간마다 적용되는 월간 가중평균열량과 온압보정계수가 조금씩 다르고,
+          공급사마다 10원 미만 원 단위 절사·반올림 처리 방식이 다르기 때문입니다.
+          다른 시·도 지역은 도시가스 공급사 요금표의 단가와 기본요금을 직접 입력해 확인하세요.
+        </p>
+      </details>
+      <details>
+        <summary>주택용 도시가스는 전기처럼 누진제가 있나요?</summary>
+        <p>
+          아니요. 주택용 도시가스는 사용량이 많아져도 단가 구간이 오르는 누진제가 없습니다.
+          서울 기준 취사·난방 모두 1MJ당 22.5268원 단일 단가가 적용되며,
+          취사·난방 겸용 가구라도 기본요금은 한 번만 부과됩니다.
+        </p>
+      </details>
+    </section>
+
+    <section>
+      <h2>자료 기준</h2>
+      <ul>
+        <li>서울도시가스 공식 요금표 (서울 지역, 2026년 12월 1일 시행): 주택용 취사·난방 22.5268원/MJ, 월 기본요금 1,250원 (부가세 별도)</li>
+        <li>서울특별시 물가정보 도시가스 공공요금 (2026년 11월 1일 조정 내역 기준): 한국가스공사 주택용 도매요금 20.8495원/MJ + 서울 소매요금 1.6773원/MJ</li>
+        <li>경기 지역 프리셋: 서울도시가스 공급지역 주택용 단가 22.6226원/MJ (부가세 별도)</li>
+        <li>평균열량 참고값: 서울도시가스 2026년 11월 42.681MJ/N㎥ (한국가스공사 열량제도 범위 41.0~44.4MJ/N㎥)</li>
+        <li>요금 계산 공식: {(사용량 × 보정계수) × 평균열량 × 요금단가 + 기본요금 + 교체비} + 부가가치세(10%)</li>
+        <li>반영하지 않은 항목: 사회적 배려 대상자·다자녀 가구 등 요금 감면, 에너지바우처 차감, 가스안전점검 수수료, 공급사별 10원 미만 절사 규칙</li>
+        <li>확인일: 2026년 12월 24일</li>
+      </ul>
+    </section>
+
+    <section class="related">
+      <h2>같이 보면 좋은 도구</h2>
+      <div class="card-grid">
+        <a class="tool-card" href="/tools/electricity-bill.html">
+          <span class="tool-tag">전기</span>
+          <h3>주택용 전기요금 계산기</h3>
+          <p>누진 3단계 전력량요금과 기본요금, 기후환경·연료비조정요금, 부가세·기금을 계산합니다.</p>
+          <span class="go">계산하기 &rarr;</span>
+        </a>
+        <a class="tool-card" href="/tools/pyeong-calc.html">
+          <span class="tool-tag">면적</span>
+          <h3>평수 · 제곱미터 변환기</h3>
+          <p>집 평수와 전용면적 ㎡를 양방향으로 바꾸고 가로·세로 치수로 면적을 계산합니다.</p>
+          <span class="go">계산하기 &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>생활 계산소</strong>
+      <p class="small">공식 자료로 확인한 계산기와 매일 갱신되는 생활 정보판.</p>
+    </div>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:smartkimgm@gmail.com">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var PRESETS = {
+    seoul: { price: 22.5268, base: 1250 },
+    gyeonggi: { price: 22.6226, base: 1250 }
+  };
+
+  var elPreset = document.getElementById('preset-region');
+  var elUnit = document.getElementById('input-unit');
+  var elUsage = document.getElementById('usage-value');
+  var elUsageLabel = document.getElementById('usage-label');
+  var elUsageUnitText = document.getElementById('usage-unit-text');
+  var elUsageHint = document.getElementById('usage-hint');
+  var elPrice = document.getElementById('unit-price');
+  var elHeat = document.getElementById('heating-value');
+  var elCorr = document.getElementById('correction-factor');
+  var elBase = document.getElementById('base-fee');
+  var elReplace = document.getElementById('replace-fee');
+
+  var outTotal = document.getElementById('out-total');
+  var outSummary = document.getElementById('out-summary');
+  var outConverted = document.getElementById('out-converted');
+  var outUsageFee = document.getElementById('out-usage-fee');
+  var outFixedFee = document.getElementById('out-fixed-fee');
+  var outSubtotal = document.getElementById('out-subtotal');
+  var outVat = document.getElementById('out-vat');
+  var outPerM3 = document.getElementById('out-per-m3');
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+
+  function updateUnitLabels() {
+    var mode = elUnit.value;
+    if (mode === 'mj') {
+      elUsageLabel.textContent = '이번 달 사용열량 (MJ)';
+      elUsageUnitText.textContent = 'MJ';
+      elUsageHint.textContent = '고지서에 적힌 사용열량(MJ)을 그대로 입력하세요.';
+    } else {
+      elUsageLabel.textContent = '이번 달 사용량 (㎥)';
+      elUsageUnitText.textContent = '㎥';
+      elUsageHint.textContent = '이번 달 계량기 숫자에서 지난달 숫자를 뺀 값입니다.';
+    }
+  }
+
+  function calc() {
+    var mode = elUnit.value;
+    var val = Math.max(0, parseFloat(elUsage.value) || 0);
+    var price = Math.max(0, parseFloat(elPrice.value) || 0);
+    var heat = Math.max(1, parseFloat(elHeat.value) || 42.681);
+    var corr = Math.max(0.1, parseFloat(elCorr.value) || 1.0);
+    var base = Math.max(0, parseFloat(elBase.value) || 0);
+    var replace = Math.max(0, parseFloat(elReplace.value) || 0);
+
+    var mj, m3;
+    if (mode === 'mj') {
+      mj = val;
+      m3 = val / (corr * heat);
+    } else {
+      m3 = val;
+      mj = val * corr * heat;
+    }
+
+    var usageFee = Math.round(mj * price);
+    var fixedFee = Math.round(base + replace);
+    var subtotal = usageFee + fixedFee;
+    var vat = Math.floor(subtotal * 0.1);
+    var total = subtotal + vat;
+
+    outTotal.textContent = fmt(total);
+    if (mode === 'mj') {
+      outConverted.textContent = m3.toFixed(1) + ' ㎥';
+      outSummary.textContent = val.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + 'MJ ÷ (' + corr.toFixed(4) + ' × ' + heat.toFixed(3) + ') = 약 ' + m3.toFixed(1) + '㎥ 환산 기준입니다.';
+    } else {
+      outConverted.textContent = mj.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + ' MJ';
+      outSummary.textContent = val.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '㎥ × ' + corr.toFixed(4) + ' × ' + heat.toFixed(3) + ' = ' + mj.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + 'MJ 환산 기준입니다.';
+    }
+
+    outUsageFee.textContent = fmt(usageFee);
+    outFixedFee.textContent = fmt(fixedFee);
+    outSubtotal.textContent = fmt(subtotal);
+    outVat.textContent = fmt(vat);
+    outPerM3.textContent = m3 > 0 ? ('약 ' + Math.round(total / m3).toLocaleString('ko-KR') + '원/㎥') : '-';
+  }
+
+  elPreset.addEventListener('change', function () {
+    var p = PRESETS[elPreset.value];
+    if (p) {
+      elPrice.value = p.price;
+      elBase.value = p.base;
+      calc();
+    }
+  });
+
+  elUnit.addEventListener('change', function () {
+    var prevVal = Math.max(0, parseFloat(elUsage.value) || 0);
+    var heat = Math.max(1, parseFloat(elHeat.value) || 42.681);
+    var corr = Math.max(0.1, parseFloat(elCorr.value) || 1.0);
+    if (elUnit.value === 'mj') {
+      elUsage.value = (prevVal * corr * heat).toFixed(1);
+    } else {
+      elUsage.value = (prevVal / (corr * heat)).toFixed(1);
+    }
+    updateUnitLabels();
+    calc();
+  });
+
+  [elPrice, elBase].forEach(function (el) {
+    el.addEventListener('input', function () {
+      var price = parseFloat(elPrice.value);
+      var base = parseFloat(elBase.value);
+      if (price === 22.5268 && base === 1250) elPreset.value = 'seoul';
+      else if (price === 22.6226 && base === 1250) elPreset.value = 'gyeonggi';
+      else elPreset.value = 'custom';
+      calc();
+    });
+  });
+
+  [elUsage, elHeat, elCorr, elReplace].forEach(function (el) {
+    el.addEventListener('input', calc);
+  });
+
+  updateUnitLabels();
+  calc();
+})();
+</script>
+</body>
+</html>
