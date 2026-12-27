@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주유비·연비 &amp; 자동차세 연납 할인 계산기 - 2027년 기준 - 생활 계산소</title>
+<meta name="description" content="2026년 12월 27일 오피넷 전국 평균 유가(휘발유 1,806원·경유 1,798원)로 주유비와 1km당 기름값을 계산하고, 2027년 지방세법 기준 배기량·차령별 자동차세와 1·3·6·9월 연납 할인액을 바로 계산합니다.">
+<meta name="keywords" content="주유비 계산기, 연비 계산기, 기름값 계산, 자동차세 계산기, 2027 자동차세 연납 할인, 연납 공제율 4.58%, 전기차 자동차세, 차령 경감률">
+<link rel="canonical" href="https://smartkimgm-byte.github.io/tools/fuel-car-tax.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="주유비·연비 &amp; 자동차세 연납 할인 계산기 - 2027년 기준">
+<meta property="og:description" content="거리·연비·유가로 예상 주유비와 N빵 금액을 계산하고, 배기량·차령·연납 시기별 자동차세와 절약액을 확인합니다.">
+<meta property="og:url" content="https://smartkimgm-byte.github.io/tools/fuel-car-tax.html">
+<link rel="stylesheet" href="/assets/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GY7LCYFGV1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GY7LCYFGV1');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      생활 계산소
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#tools" class="active">계산기</a>
+      <a href="/#board">정보판</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="/">홈</a><span>/</span>주유비·연비 &amp; 자동차세 연납 계산기
+    </nav>
+
+    <section class="tool-head">
+      <h1>주유비·연비 &amp; 자동차세 연납 할인 계산기</h1>
+      <p class="lead">
+        이동 거리와 연비로 예상 주유비와 1인당 분담금을 계산하고,
+        배기량·차령·연납 신청 월에 따른 2027년 자동차세와 연납 공제액을 한 번에 확인합니다.
+      </p>
+      <p class="meta-line">기준: 오피넷 전국 평균 유가(2026년 12월 27일) · 지방세법 제127·128조 및 시행령 제125조(시행 2026년 12월 3일) · 2026년 12월 28일 확인</p>
+    </section>
+
+    <section style="padding-top:24px">
+      <h2>1. 주유비 · 연비 계산기</h2>
+      <p class="section-desc">편도 거리나 월간 주행거리를 넣고 유종을 고르면 필요 유량과 예상 기름값이 바로 계산됩니다.</p>
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="fuel-type">
+            <span class="label">유종 · 단가 프리셋</span>
+            <select id="fuel-type">
+              <option value="gasoline" selected>보통휘발유 (1,806원/L · 오피넷 평균)</option>
+              <option value="diesel">자동차용경유 (1,798원/L · 오피넷 평균)</option>
+              <option value="premium">고급휘발유 (2,227원/L · 오피넷 평균)</option>
+              <option value="custom">직접 입력 (LPG·단골 주유소 가격)</option>
+            </select>
+            <span class="hint">2026년 12월 27일 한국석유공사 오피넷 전국 평균가 반올림 기준.</span>
+          </label>
+
+          <label class="field" for="fuel-price">
+            <span class="label">유가 (원/L)</span>
+            <span class="input-unit">
+              <input type="number" id="fuel-price" inputmode="numeric" min="0" step="1" value="1806">
+              <span class="unit">원/L</span>
+            </span>
+            <span class="hint">실제 이용하는 주유소 가격으로 바꿀 수 있습니다.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="drive-km">
+            <span class="label">주행 거리 (km)</span>
+            <span class="input-unit">
+              <input type="number" id="drive-km" inputmode="decimal" min="0" step="1" value="200">
+              <span class="unit">km</span>
+            </span>
+            <span class="hint">왕복을 고르면 입력한 거리의 2배로 계산합니다.</span>
+          </label>
+
+          <label class="field" for="fuel-eff">
+            <span class="label">차량 연비 (km/L)</span>
+            <span class="input-unit">
+              <input type="number" id="fuel-eff" inputmode="decimal" min="0.1" step="0.1" value="12.5">
+              <span class="unit">km/L</span>
+            </span>
+            <span class="hint">계기판 평균 연비나 공인 복합 연비를 입력하세요.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="trip-mode">
+            <span class="label">운행 방식</span>
+            <select id="trip-mode">
+              <option value="1" selected>편도 (1회)</option>
+              <option value="2">왕복 (거리 × 2)</option>
+            </select>
+            <span class="hint">출장·여행 왕복 기름값을 볼 때 선택하세요.</span>
+          </label>
+
+          <label class="field" for="split-people">
+            <span class="label">탑승 인원 (더치페이 나누기)</span>
+            <span class="input-unit">
+              <input type="number" id="split-people" inputmode="numeric" min="1" max="50" step="1" value="1">
+              <span class="unit">명</span>
+            </span>
+            <span class="hint">2명 이상이면 1인당 기름값을 따로 계산합니다.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="label">예상 주유비</div>
+        <div class="big" id="out-fuel-cost">28,896원</div>
+        <div class="sub" id="out-fuel-summary">200km 주행 · 연비 12.5km/L 기준 필요 유량 16.00L입니다.</div>
+        <div class="kv">
+          <div class="kv-item">
+            <div class="k">총 주행 거리</div>
+            <div class="v" id="out-total-km">200 km</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">필요 유량</div>
+            <div class="v" id="out-liters">16.00 L</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">1km당 기름값</div>
+            <div class="v" id="out-per-km">144원/km</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">1인당 분담금</div>
+            <div class="v" id="out-per-person">28,896원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">5만 원 주유 시 주행</div>
+            <div class="v" id="out-for-50k">약 346 km</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">동일 거리 월 4회 기준</div>
+            <div class="v" id="out-monthly-4">115,584원</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 자동차세 · 2027년 연납 할인 계산기</h2>
+      <p class="section-desc">비영업용 승용자동차(내연기관 배기량 기준 · 전기차 고정세액)의 연세액과 연납 신청 월별 공제액을 계산합니다.</p>
+      <div class="panel">
+        <div class="field-row">
+          <label class="field" for="car-kind">
+            <span class="label">차량 구분 (비영업용 승용)</span>
+            <select id="car-kind">
+              <option value="ice" selected>내연기관 · 하이브리드 (배기량 기준)</option>
+              <option value="ev">전기차 등 그 밖의 승용 (연 130,000원)</option>
+            </select>
+            <span class="hint">하이브리드도 배기량 기준으로 부과됩니다.</span>
+          </label>
+
+          <label class="field" for="car-cc">
+            <span class="label">배기량 (cc)</span>
+            <span class="input-unit">
+              <input type="number" id="car-cc" inputmode="numeric" min="0" step="1" value="1998">
+              <span class="unit">cc</span>
+            </span>
+            <span class="hint">1,000cc 이하 80원 · 1,600cc 이하 140원 · 초과 200원/cc.</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field" for="car-age">
+            <span class="label">차령 (과세연도 기준 사용연수)</span>
+            <select id="car-age">
+              <option value="1">1년차 (경감 0%)</option>
+              <option value="2">2년차 (경감 0%)</option>
+              <option value="3" selected>3년차 (경감 5%)</option>
+              <option value="4">4년차 (경감 10%)</option>
+              <option value="5">5년차 (경감 15%)</option>
+              <option value="6">6년차 (경감 20%)</option>
+              <option value="7">7년차 (경감 25%)</option>
+              <option value="8">8년차 (경감 30%)</option>
+              <option value="9">9년차 (경감 35%)</option>
+              <option value="10">10년차 (경감 40%)</option>
+              <option value="11">11년차 (경감 45%)</option>
+              <option value="12">12년차 이상 (경감 50%, 상한)</option>
+            </select>
+            <span class="hint">전기차는 차령 경감이 적용되지 않습니다.</span>
+          </label>
+
+          <label class="field" for="prepay-month">
+            <span class="label">연납 신청 시기 (2027년 평년 365일 기준)</span>
+            <select id="prepay-month">
+              <option value="1" selected>1월 연납 (334일 · 약 4.58% 공제)</option>
+              <option value="3">3월 연납 (275일 · 약 3.77% 공제)</option>
+              <option value="6">6월 연납 (하반기분 5% · 연 약 2.50%)</option>
+              <option value="9">9월 연납 (하반기 92일 · 연 약 1.25%)</option>
+            </select>
+            <span class="hint">현행 지방세법 시행령 제125조 공제 이자율 5% 기준.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="label">연납 시 예상 납부액 (지방교육세 포함)</div>
+        <div class="big" id="out-tax-pay">470,930원</div>
+        <div class="sub" id="out-tax-summary">정기분 연세액 493,500원에서 1월 연납 공제 22,570원을 뺀 금액입니다.</div>
+        <div class="kv">
+          <div class="kv-item">
+            <div class="k">자동차세 본세 (경감 후)</div>
+            <div class="v" id="out-tax-base">379,620원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">지방교육세 (30%)</div>
+            <div class="v" id="out-tax-edu">113,880원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">정기분 연세액 합계</div>
+            <div class="v" id="out-tax-annual">493,500원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">연납 공제액 (절약)</div>
+            <div class="v" id="out-tax-discount">22,570원</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">적용 차령 경감률</div>
+            <div class="v" id="out-tax-age-rate">5%</div>
+          </div>
+          <div class="kv-item">
+            <div class="k">실질 연납 공제율</div>
+            <div class="v" id="out-tax-disc-rate">4.58%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2027년 자동차세 연납 시기별 공제율</h2>
+      <p class="section-desc">지방세법 제128조 제3항 및 시행령 제125조 제6항(이자율 5%), 2027년 평년 365일 기준입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>연납 시기별 법정 기간 및 공제 대상</caption>
+          <thead>
+            <tr>
+              <th scope="col">신청 월</th>
+              <th scope="col">법정 신고납부 기간</th>
+              <th scope="col">공제 계산식</th>
+              <th scope="col" class="num">연세액 대비 실질 공제율</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1월 연납</td><td>1월 16일 ~ 1월 31일 (2027년 2월 1일 마감 유의)</td><td>연세액 × 334/365 × 5%</td><td class="num">약 4.58%</td></tr>
+            <tr><td>3월 연납</td><td>3월 16일 ~ 3월 31일</td><td>연세액 × 275/365 × 5%</td><td class="num">약 3.77%</td></tr>
+            <tr><td>6월 연납</td><td>6월 16일 ~ 6월 30일</td><td>제2기분 × 5%</td><td class="num">약 2.50%</td></tr>
+            <tr><td>9월 연납</td><td>9월 16일 ~ 9월 30일</td><td>제2기분 × 92/184 × 5%</td><td class="num">약 1.25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>배기량별 비영업용 승용차 연간 자동차세 예시 (1~2년차 신차 기준)</h2>
+      <p class="section-desc">지방교육세 30% 포함 금액입니다. 3년차부터는 매년 5%씩 경감되어 12년차 이상 최대 50%가 할인됩니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>배기량·차종별 정기분 연세액 및 1월 연납 시 납부액</caption>
+          <thead>
+            <tr>
+              <th scope="col">배기량 · 차종</th>
+              <th scope="col" class="num">cc당 세액</th>
+              <th scope="col" class="num">본세</th>
+              <th scope="col" class="num">교육세 포함 연세액</th>
+              <th scope="col" class="num">1월 연납 예상액</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>998cc (경차)</td><td class="num">80원</td><td class="num">79,840원</td><td class="num">103,790원</td><td class="num">99,050원</td></tr>
+            <tr><td>1,598cc (준중형)</td><td class="num">140원</td><td class="num">223,720원</td><td class="num">290,830원</td><td class="num">277,530원</td></tr>
+            <tr><td>1,998cc (중형)</td><td class="num">200원</td><td class="num">399,600원</td><td class="num">519,480원</td><td class="num">495,720원</td></tr>
+            <tr><td>2,497cc (준대형)</td><td class="num">200원</td><td class="num">499,400원</td><td class="num">649,220원</td><td class="num">619,520원</td></tr>
+            <tr><td>전기차 (비영업용)</td><td class="num">정액</td><td class="num">100,000원</td><td class="num">130,000원</td><td class="num">124,060원</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>1월 연납 할인율이 5%라는데 왜 실제로는 약 4.58%인가요?</summary>
+        <p>
+          연납 공제는 1년 전체가 아니라 납부기한 다음 날(2월 1일)부터 12월 31일까지 남은 기간의 세액에
+          시행령 이자율 5%를 곱해 계산합니다. 2027년은 평년(365일)이고 남은 날이 334일이므로
+          334 ÷ 365 × 5% = 약 4.58%가 실제 공제율이 됩니다.
+        </p>
+      </details>
+      <details>
+        <summary>연납을 신청만 해 두고 납부하지 않으면 가산세가 붙나요?</summary>
+        <p>
+          아니요. 연납은 납부기한 안에 내지 않으면 자동으로 취소되며 불이익이나 가산세는 없습니다.
+          대신 연납 공제는 사라지고 6월과 12월에 정기분 고지서가 정상 발송됩니다.
+        </p>
+      </details>
+      <details>
+        <summary>연납 후 연도 중에 차를 팔거나 폐차하면 어떻게 되나요?</summary>
+        <p>
+          소유권 이전일 또는 말소일 다음 날부터 연말까지 남은 일수에 해당하는 자동차세를
+          일할 계산해 돌려받을 수 있습니다. 위택스·이택스 또는 관할 시·군·구에서 환급 신청하면 됩니다.
+        </p>
+      </details>
+      <details>
+        <summary>1년차·2년차와 3년차 경감은 어떻게 구분하나요?</summary>
+        <p>
+          자동차 등록원부상 최초 등록일(차령기산일)이 1~6월이면 (과세연도 - 등록연도 + 1),
+          7~12월이면 1기분은 (과세연도 - 등록연도), 2기분은 (과세연도 - 등록연도 + 1)로 계산합니다.
+          예를 들어 2025년 3월 등록 차량은 2027년 과세 기준으로 3년차(5% 경감)가 됩니다.
+        </p>
+      </details>
+    </section>
+
+    <section>
+      <h2>자료 기준</h2>
+      <ul>
+        <li>전국 평균 유가: 한국석유공사 오피넷(opinet.co.kr) 2026년 12월 27일 기준 (보통휘발유 1,806.19원/L, 자동차용경유 1,798.37원/L, 고급휘발유 2,226.53원/L, 부가세 포함)</li>
+        <li>자동차세 표준세율·차령 경감: 국가법령정보센터 지방세법 제127조 (시행 2026년 7월 1일, 법률 제21308호) — 비영업용 승용 1,000cc 이하 80원/cc, 1,600cc 이하 140원/cc, 1,600cc 초과 200원/cc, 전기차 등 연 100,000원, 지방교육세 본세의 30%</li>
+        <li>연납 공제율: 국가법령정보센터 지방세법 시행령 제125조 제6항 (시행 2026년 12월 3일, 대통령령 제36878호) — 이자율 100분의 5 (5%)</li>
+        <li>반영하지 않은 항목: 고속도로 통행료·주차비, 급가속·공회전·에어컨 등 실주행 연비 편차, 영업용·화물·승합·특수차 세율, 차령 1·2기분 혼재(하반기 등록 차량) 분리 계산, 지자체별 10원 미만 절사 규칙, 연세액 10만 원 이하 6월 일괄 부과 규정</li>
+        <li>2027년 1월 연납 최종 마감일과 실제 납부 세액은 위택스(서울은 이택스) 고지서 기준을 확인하세요. 확인일: 2026년 12월 28일</li>
+      </ul>
+    </section>
+
+    <section class="related">
+      <h2>같이 보면 좋은 도구</h2>
+      <div class="card-grid">
+        <a class="tool-card" href="/tools/city-gas.html">
+          <span class="tool-tag">가스 · 난방</span>
+          <h3>도시가스 요금 계산기</h3>
+          <p>계량기 루베(㎥)와 고지서 메가줄(MJ)을 양방향 환산해 예상 난방비를 계산합니다.</p>
+          <span class="go">계산하기 &rarr;</span>
+        </a>
+        <a class="tool-card" href="/tools/electricity-bill.html">
+          <span class="tool-tag">전기</span>
+          <h3>전기요금 누진세 계산기</h3>
+          <p>월 kWh 사용량으로 주택용 누진 구간과 예상 전기요금을 계산합니다.</p>
+          <span class="go">계산하기 &rarr;</span>
+        </a>
+        <a class="tool-card" href="/tools/loan-repayment.html">
+          <span class="tool-tag">대출</span>
+          <h3>대출 상환 계산기</h3>
+          <p>원리금균등·원금균등·만기일시 상환액과 총 이자를 비교합니다.</p>
+          <span class="go">계산하기 &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>생활 계산소</strong>
+      <p class="small">공식 자료로 확인한 계산기와 매일 갱신되는 생활 정보판.</p>
+    </div>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="mailto:smartkimgm@gmail.com">문의</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var FUEL_PRICES = { gasoline: 1806, diesel: 1798, premium: 2227 };
+  var fmt = function (n) { return Math.round(n).toLocaleString('ko-KR'); };
+  var trunc10 = function (n) { return Math.floor(n / 10) * 10; };
+
+  var fuelType = document.getElementById('fuel-type');
+  var fuelPrice = document.getElementById('fuel-price');
+  var driveKm = document.getElementById('drive-km');
+  var fuelEff = document.getElementById('fuel-eff');
+  var tripMode = document.getElementById('trip-mode');
+  var splitPeople = document.getElementById('split-people');
+
+  function calcFuel() {
+    var price = Math.max(0, Number(fuelPrice.value) || 0);
+    var dist = Math.max(0, Number(driveKm.value) || 0);
+    var eff = Math.max(0.1, Number(fuelEff.value) || 0.1);
+    var mult = Number(tripMode.value) || 1;
+    var people = Math.max(1, Math.floor(Number(splitPeople.value) || 1));
+
+    var totalKm = dist * mult;
+    var liters = totalKm / eff;
+    var cost = liters * price;
+    var perKm = totalKm > 0 ? cost / totalKm : 0;
+    var perPerson = cost / people;
+    var kmFor50k = price > 0 ? (50000 / price) * eff : 0;
+
+    document.getElementById('out-fuel-cost').textContent = fmt(cost) + '원';
+    document.getElementById('out-fuel-summary').textContent =
+      totalKm.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + 'km 주행 · 연비 ' +
+      eff.toFixed(1) + 'km/L 기준 필요 유량 ' + liters.toFixed(2) + 'L입니다.';
+    document.getElementById('out-total-km').textContent =
+      totalKm.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + ' km';
+    document.getElementById('out-liters').textContent = liters.toFixed(2) + ' L';
+    document.getElementById('out-per-km').textContent = fmt(perKm) + '원/km';
+    document.getElementById('out-per-person').textContent = fmt(perPerson) + '원';
+    document.getElementById('out-for-50k').textContent = '약 ' + fmt(kmFor50k) + ' km';
+    document.getElementById('out-monthly-4').textContent = fmt(cost * 4) + '원';
+  }
+
+  fuelType.addEventListener('change', function () {
+    if (FUEL_PRICES[fuelType.value] !== undefined) {
+      fuelPrice.value = FUEL_PRICES[fuelType.value];
+    }
+    calcFuel();
+  });
+  fuelPrice.addEventListener('input', function () {
+    if (fuelType.value !== 'custom' && Number(fuelPrice.value) !== FUEL_PRICES[fuelType.value]) {
+      fuelType.value = 'custom';
+    }
+    calcFuel();
+  });
+  [driveKm, fuelEff, tripMode, splitPeople].forEach(function (el) {
+    el.addEventListener('input', calcFuel);
+    el.addEventListener('change', calcFuel);
+  });
+
+  var carKind = document.getElementById('car-kind');
+  var carCc = document.getElementById('car-cc');
+  var carAge = document.getElementById('car-age');
+  var prepayMonth = document.getElementById('prepay-month');
+
+  function calcTax() {
+    var isEv = carKind.value === 'ev';
+    carCc.disabled = isEv;
+    carAge.disabled = isEv;
+
+    var age = Math.min(12, Math.max(1, Number(carAge.value) || 1));
+    var ageRate = (!isEv && age >= 3) ? (age - 2) * 0.05 : 0;
+
+    var baseAnnualRaw = 0;
+    if (isEv) {
+      baseAnnualRaw = 100000;
+    } else {
+      var cc = Math.max(0, Number(carCc.value) || 0);
+      var ratePerCc = cc <= 1000 ? 80 : (cc <= 1600 ? 140 : 200);
+      baseAnnualRaw = cc * ratePerCc * (1 - ageRate);
+    }
+
+    var baseTax = trunc10(baseAnnualRaw);
+    var eduTax = trunc10(baseTax * 0.3);
+    var annualTotal = baseTax + eduTax;
+
+    var month = Number(prepayMonth.value) || 1;
+    var discFactor = 0;
+    if (month === 1) discFactor = (334 / 365) * 0.05;
+    else if (month === 3) discFactor = (275 / 365) * 0.05;
+    else if (month === 6) discFactor = 0.5 * 0.05;
+    else discFactor = 0.5 * (92 / 184) * 0.05;
+
+    var discount = trunc10(annualTotal * discFactor);
+    var pay = annualTotal - discount;
+
+    document.getElementById('out-tax-pay').textContent = fmt(pay) + '원';
+    document.getElementById('out-tax-summary').textContent =
+      '정기분 연세액 ' + fmt(annualTotal) + '원에서 ' + month + '월 연납 공제 ' +
+      fmt(discount) + '원을 뺀 금액입니다.';
+    document.getElementById('out-tax-base').textContent = fmt(baseTax) + '원';
+    document.getElementById('out-tax-edu').textContent = fmt(eduTax) + '원';
+    document.getElementById('out-tax-annual').textContent = fmt(annualTotal) + '원';
+    document.getElementById('out-tax-discount').textContent = fmt(discount) + '원';
+    document.getElementById('out-tax-age-rate').textContent = Math.round(ageRate * 100) + '%';
+    document.getElementById('out-tax-disc-rate').textContent = (discFactor * 100).toFixed(2) + '%';
+  }
+
+  [carKind, carCc, carAge, prepayMonth].forEach(function (el) {
+    el.addEventListener('input', calcTax);
+    el.addEventListener('change', calcTax);
+  });
+
+  calcFuel();
+  calcTax();
+})();
+</script>
+</body>
+</html>
